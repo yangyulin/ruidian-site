@@ -1,0 +1,29 @@
+---
+import Base from "../../layouts/Base.astro";
+import Photo from "../../components/Photo.astro";
+import Gallery from "../../components/Gallery.astro";
+export function getStaticPaths() { return langs.map((lang) => ({ params: { lang } })); }
+const lang = Astro.params.lang as Lang;
+import { langs, t, company, tel, rooms, type Lang } from "../../data/site";
+---
+<Base lang={lang} path="rooms/" title={t.roomH[lang]}>
+  <section class="wrap page-head">
+    <h1>{t.roomH[lang]}</h1>
+    <p class="lead">{t.roomP[lang]}</p>
+  </section>
+  <section class="wrap rooms">
+    {rooms.map((r, k) => (
+      <figure class={k === 0 ? 'rooms-lead' : ''}>
+        <Photo name={r.img} alt={r.name[lang]} width={1100} eager={k === 0} />
+        <figcaption>{r.name[lang]}</figcaption>
+      </figure>
+    ))}
+  </section>
+  <section class="wrap split">
+    <div>
+      <h2>{t.roomSend[lang]}</h2>
+      <ol class="plain-ol">{t.roomList.map((s) => <li>{s[lang]}</li>)}</ol>
+    </div>
+    <p class="call"><a class="btn" href={tel}>{t.lPhone[lang]} {company.phone}</a></p>
+  </section>
+</Base>

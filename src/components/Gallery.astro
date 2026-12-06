@@ -1,0 +1,27 @@
+---
+// Justified catalogue grid: each photo keeps its aspect ratio, rows fill the width.
+import Photo from './Photo.astro';
+import type { Item, Lang } from '../data/site';
+const all = import.meta.glob<{ default: ImageMetadata }>('../assets/photos/*.jpg', { eager: true });
+interface Props { items: Item[]; lang: Lang; h?: string }
+const { items, lang, h = '11rem' } = Astro.props;
+const ratio = (img: string) => {
+  const m = all[`../assets/photos/${img}.jpg`].default;
+  return m.width / m.height;
+};
+// Rows hold about K photos' worth of width. A group that fits in one row grows only
+// part way, so two photos do not blow up to full width; longer groups leave the last
+// row at its natural height.
+const K = 72 / parseFloat(h);
+const sum = items.reduce((a, it) => a + ratio(it.img), 0);
+const fillGrow = sum < K * 0.8 ? K - sum : 1000;
+---
+<ul class="gallery" style={`--h:${h}`}>
+  {items.map((it) => (
+    <li style={`--r:${ratio(it.img).toFixed(3)}`}>
+      <Photo name={it.img} alt={it.name[lang]} width={640} />
+      <span>{it.name[lang]}{it.note && <small>{it.note[lang]}</small>}</span>
+    </li>
+  ))}
+  <li class="fill" style={`flex-grow:${fillGrow.toFixed(2)}`} aria-hidden="true"></li>
+</ul>

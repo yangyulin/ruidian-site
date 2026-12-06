@@ -1,0 +1,22 @@
+---
+import Base from "../../layouts/Base.astro";
+import Photo from "../../components/Photo.astro";
+import Gallery from "../../components/Gallery.astro";
+export function getStaticPaths() { return langs.map((lang) => ({ params: { lang } })); }
+const lang = Astro.params.lang as Lang;
+import { langs, t, targetGroups, type Lang } from "../../data/site";
+---
+<Base lang={lang} path="targets/" title={t.targetsH[lang]}>
+  <section class="wrap page-head">
+    <h1>{t.targetsH[lang]}</h1>
+    <p class="lead">{t.targetsP[lang]}</p>
+    <p class="jump">{targetGroups.map((g) => <a href={`#${g.id}`}>{g.title[lang]}</a>)}</p>
+  </section>
+  {targetGroups.map((g) => (
+    <section class="wrap group" id={g.id}>
+      <h2>{g.title[lang]}</h2>
+      {g.intro && <p>{g.intro[lang]}</p>}
+      <Gallery items={g.items} lang={lang} h="13rem" />
+    </section>
+  ))}
+</Base>

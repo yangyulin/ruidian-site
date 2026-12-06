@@ -1,0 +1,36 @@
+---
+import Base from "../../layouts/Base.astro";
+import Photo from "../../components/Photo.astro";
+import { langs, t, type Lang } from "../../data/site";
+export function getStaticPaths() { return langs.map((lang) => ({ params: { lang } })); }
+const lang = Astro.params.lang as Lang;
+const ex = t.examples;
+---
+<Base lang={lang} path="examples/" title={t.exH[lang]}>
+  <section class="wrap page-head">
+    <h1>{t.exH[lang]}</h1>
+    <p class="lead">{t.exP[lang]}</p>
+    <p>{t.exAbout[lang]} <a href="https://openmvis.com" rel="noopener">openmvis.com</a></p>
+  </section>
+  {ex.map((e) => (
+    <section class="wrap example">
+      <h2>{e.h[lang]}</h2>
+      <p>{e.p[lang]}</p>
+      <div class="split">
+        <div>
+          {e.img && <Photo name={e.img} alt={e.h[lang]} width={520} />}
+          <h3>{t.exConfig[lang]}</h3>
+          <p class="file-name">{e.file}</p>
+          <pre class="yaml"><code>{e.yaml}</code></pre>
+          <p class="note">{t.exValues[lang]}</p>
+        </div>
+        <div>
+          <h3>{t.exSteps[lang]}</h3>
+          <ol class="plain-ol">{e.steps.map((s) => <li>{s[lang]}</li>)}</ol>
+          <h3>{t.exResult[lang]}</h3>
+          <p class="pending">{t.exPending[lang]}</p>
+        </div>
+      </div>
+    </section>
+  ))}
+</Base>

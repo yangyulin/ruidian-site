@@ -1,0 +1,64 @@
+---
+import '@fontsource-variable/archivo/wdth.css';
+import '../styles/site.css';
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.png';
+import qr from '../assets/wechat-qr.png';
+import { company, nav, t, tel, type Lang } from '../data/site';
+interface Props { lang: Lang; path?: string; title?: string }
+const { lang, path = '', title } = Astro.props;
+const other: Lang = lang === 'zh' ? 'en' : 'zh';
+const sep = lang === 'zh' ? '：' : ': ';
+const pageTitle = title ? `${title}${lang === 'zh' ? '｜' : ' | '}${company.name[lang]}` : t.title[lang];
+---
+<!doctype html>
+<html lang={lang === 'zh' ? 'zh-CN' : 'en'}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>{pageTitle}</title>
+  <meta name="description" content={t.desc[lang]} />
+  <link rel="alternate" hreflang="zh-CN" href={`/zh/${path}`} />
+  <link rel="alternate" hreflang="en" href={`/en/${path}`} />
+  <link rel="icon" href="/favicon.png" />
+</head>
+<body>
+  <header class="top">
+    <div class="top-row wrap">
+      <a class="brand" href={`/${lang}/`}>
+        <Image src={logo} alt="" width={96} class="logo" loading="eager" />
+        <span><b>{company.name[lang]}</b><small>{company.legal[lang]}</small></span>
+      </a>
+      <p class="hotline">{t.hotline[lang]} <a href={tel}>{company.phone}</a></p>
+    </div>
+    <nav class="wrap" aria-label="Main">
+      <a href={`/${lang}/`} aria-current={path === '' ? 'page' : undefined}>{lang === 'zh' ? '首页' : 'Home'}</a>
+      {nav.map((n) => <a href={`/${lang}/${n.path}`} aria-current={path === n.path ? 'page' : undefined}>{n.label[lang]}</a>)}
+      <a class="lang" href={`/${other}/${path}`} lang={other === 'zh' ? 'zh-CN' : 'en'}>{t.other[lang]}</a>
+    </nav>
+  </header>
+  <main><slot /></main>
+  <footer class="foot">
+    <div class="wrap foot-grid">
+      <div>
+        <p class="foot-name">{company.legal[lang]}</p>
+        <p>{company.address[lang]}<br /><a href={company.map} rel="noopener">{t.mapLink[lang]}</a></p>
+      </div>
+      <div>
+        <p>{t.lPerson[lang]}{sep}{company.contact[lang]}</p>
+        <p>{t.lPhone[lang]}{sep}<a href={tel}>{company.phone}</a></p>
+        <p>{t.lMail[lang]}{sep}<a href={`mailto:${company.email}`}>{company.email}</a></p>
+      </div>
+      <figure class="foot-qr">
+        <Image src={qr} alt={t.wechatScan[lang]} width={120} />
+        <figcaption>{t.wechatScan[lang]}</figcaption>
+      </figure>
+    </div>
+    <div class="wrap foot-base">
+      <p>© {company.founded}–2026 {company.legal[lang]}　{t.icp[lang]}</p>
+      <p class="draft">{t.draft[lang]}</p>
+    </div>
+  </footer>
+</body>
+</html>

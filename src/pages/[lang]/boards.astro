@@ -1,0 +1,39 @@
+---
+import Base from "../../layouts/Base.astro";
+import Photo from "../../components/Photo.astro";
+import Gallery from "../../components/Gallery.astro";
+export function getStaticPaths() { return langs.map((lang) => ({ params: { lang } })); }
+const lang = Astro.params.lang as Lang;
+import Ruler from "../../components/Ruler.astro";
+import { langs, t, families, boardGroups, type Lang } from "../../data/site";
+---
+<Base lang={lang} path="boards/" title={t.boardsH[lang]}>
+  <section class="wrap page-head">
+    <h1>{t.boardsH[lang]}</h1>
+    <p class="lead">{t.boardsP[lang]}</p>
+    <Ruler lang={lang} />
+  </section>
+  <section class="wrap">
+    <table class="fam">
+      <thead><tr><th></th><th>{t.colMaterial[lang]}</th><th class="num">{t.colAcc[lang]}</th><th>{t.colLight[lang]}</th><th>{t.colNote[lang]}</th></tr></thead>
+      <tbody>
+        {families.map((f) => (
+          <tr id={f.id}>
+            <td class="fam-img"><Photo name={f.img} alt="" width={360} /></td>
+            <th scope="row">{f.name[lang]}</th>
+            <td class="num"><b>{f.acc}</b> mm</td>
+            <td>{f.light[lang]}</td>
+            <td>{f.note?.[lang] ?? ''}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </section>
+  {boardGroups.map((g) => (
+    <section class="wrap group" id={g.id}>
+      <h2>{g.title[lang]}</h2>
+      {g.intro && <p>{g.intro[lang]}</p>}
+      <Gallery items={g.items} lang={lang} />
+    </section>
+  ))}
+</Base>

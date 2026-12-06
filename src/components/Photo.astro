@@ -1,0 +1,11 @@
+---
+// One deck photo through astro:assets, never enlarged past its native width.
+import { Image } from 'astro:assets';
+const all = import.meta.glob<{ default: ImageMetadata }>('../assets/photos/*.jpg', { eager: true });
+interface Props { name: string; alt: string; width?: number; cls?: string; eager?: boolean }
+const { name, alt, width = 720, cls = '', eager = false } = Astro.props;
+const mod = all[`../assets/photos/${name}.jpg`];
+if (!mod) throw new Error(`missing photo ${name}`);
+const w = Math.min(width, mod.default.width);
+---
+<Image src={mod.default} alt={alt} width={w} class={cls} loading={eager ? 'eager' : 'lazy'} />

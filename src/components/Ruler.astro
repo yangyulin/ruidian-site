@@ -1,0 +1,20 @@
+---
+import { families, t } from '../data/site';
+const { lang } = Astro.props;
+const stops = [0.001, 0.005, 0.008, 0.01].map((v) => ({
+  v, pos: Math.log10(v / 0.001) * 100,
+  items: families.filter((f) => f.acc === v),
+}));
+---
+<div class="ruler" role="group" aria-label={t.rulerUnit[lang]}>
+  <p class="ruler-unit">{t.rulerUnit[lang]}</p>
+  <div class="ruler-track">
+    {stops.map((s, k) => (
+      <div class={`stop stop-${k}`} style={`--pos:${s.pos}%`}>
+        <span class="tick"></span>
+        <strong>{s.v}</strong>
+        <ul>{s.items.map((f) => <li><a href={`/${lang}/boards/#${f.id}`}>{f.name[lang]}</a></li>)}</ul>
+      </div>
+    ))}
+  </div>
+</div>

@@ -1,0 +1,34 @@
+---
+import Base from "../../layouts/Base.astro";
+import Photo from "../../components/Photo.astro";
+import { Image } from 'astro:assets';
+import qr from '../../assets/wechat-qr.png';
+import { langs, t, company, tel, type Lang } from "../../data/site";
+export function getStaticPaths() { return langs.map((lang) => ({ params: { lang } })); }
+const lang = Astro.params.lang as Lang;
+---
+<Base lang={lang} path="contact/" title={t.contactH[lang]}>
+  <section class="wrap page-head">
+    <h1>{t.contactH[lang]}</h1>
+  </section>
+  <section class="wrap contact-grid">
+    <dl class="contact">
+      <div><dt>{t.lPerson[lang]}</dt><dd>{company.contact[lang]}</dd></div>
+      <div><dt>{t.lPhone[lang]}</dt><dd><a href={tel}>{company.phone}</a></dd></div>
+      <div><dt>{t.lMail[lang]}</dt><dd><a href={`mailto:${company.email}?subject=${encodeURIComponent(t.mailSubject[lang])}`}>{company.email}</a></dd></div>
+      <div><dt>{t.lAddr[lang]}</dt><dd>{company.address[lang]}<br /><a href={company.map} rel="noopener">{t.mapLink[lang]}</a></dd></div>
+    </dl>
+    <figure class="contact-qr">
+      <Image src={qr} alt={t.wechatScan[lang]} width={220} loading="eager" />
+      <figcaption>{t.wechatScan[lang]}</figcaption>
+    </figure>
+    <div class="quote">
+      <h2>{t.quoteH[lang]}</h2>
+      <ul class="plain">{t.quoteList.map((q) => <li>{q[lang]}</li>)}</ul>
+      <p>{t.quoteUnsure[lang]}</p>
+    </div>
+  </section>
+  <section class="wrap">
+    <Photo name="lobby" alt={company.legal[lang]} width={1100} cls="wide" />
+  </section>
+</Base>

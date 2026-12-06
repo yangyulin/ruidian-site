@@ -1,0 +1,67 @@
+---
+import Base from "../../layouts/Base.astro";
+import Photo from "../../components/Photo.astro";
+import Gallery from "../../components/Gallery.astro";
+export function getStaticPaths() { return langs.map((lang) => ({ params: { lang } })); }
+const lang = Astro.params.lang as Lang;
+import { Image } from 'astro:assets';
+import qr from '../../assets/wechat-qr.png';
+import { langs, t, company, tel, families, boardGroups, targetGroups, rooms, qc, packing, type Lang } from "../../data/site";
+const count = (id: string) => boardGroups.find((g) => g.id === id)!.items.length;
+const nTargets = targetGroups.reduce((s, g) => s + g.items.length, 0);
+const index = [
+  { href: 'boards/', img: 'nir-chess', name: t.idxBoards, n: t.idxBoardsN[lang] },
+  { href: 'boards/#other', img: 'backlit-red', name: t.idxOther, n: `${count('other')} ${t.items[lang]}` },
+  { href: 'boards/#smt', img: 'cpk-qfp', name: t.idxSmt, n: `${count('smt')} ${t.items[lang]}` },
+  { href: 'boards/#stands', img: 'stand-diamond', name: t.idxStands, n: `${count('stands')} ${t.items[lang]}` },
+  { href: 'targets/', img: 'corner-b', name: t.idxTargets, n: `${nTargets} ${t.items[lang]}` },
+  { href: 'rooms/', img: 'room-robots', name: t.idxRooms, n: '' },
+  { href: 'about/', img: 'qc-vmm', name: t.idxQc, n: '' },
+];
+---
+<Base lang={lang}>
+  <section class="wrap intro">
+    <div>
+      <h1>{t.homeH[lang]}</h1>
+      <p class="lead">{t.homeP[lang]}</p>
+      <p class="reach"><a class="btn" href={tel}>{t.lPhone[lang]} {company.phone}</a> <a href={`mailto:${company.email}?subject=${encodeURIComponent(t.mailSubject[lang])}`}>{company.email}</a></p>
+    </div>
+    <figure class="intro-qr">
+      <Image src={qr} alt={t.wechatScan[lang]} width={168} loading="eager" />
+      <figcaption>{t.wechatScan[lang]}<br />{company.contact[lang]}</figcaption>
+    </figure>
+  </section>
+
+  <section class="wrap">
+    <h2 class="sr">{t.indexH[lang]}</h2>
+    <ul class="index">
+      {index.map((c, k) => (
+        <li class={k === 0 ? 'index-lead' : ''}>
+          <a href={`/${lang}/${c.href}`}>
+            <Photo name={c.img} alt="" width={k === 0 ? 900 : 520} eager={k < 3} />
+            <span class="index-name">{c.name[lang]}</span>
+            {c.n && <span class="index-n">{c.n}</span>}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="wrap room">
+    <Photo name="room-walls" alt={rooms[0].name[lang]} width={1100} cls="room-img" />
+    <div class="room-text">
+      <h2>{t.roomH[lang]}</h2>
+      <p>{t.roomP[lang]}</p>
+      <ul class="plain">{rooms.map((r) => <li><a href={`/${lang}/rooms/`}>{r.name[lang]}</a></li>)}</ul>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>{t.qcH[lang]}</h2>
+    <Gallery items={qc} lang={lang} h="9rem" />
+    <h2>{t.packH[lang]}</h2>
+    <p>{t.packP[lang]}</p>
+    <Gallery items={packing.slice(0, 6)} lang={lang} h="9rem" />
+    <p><a href={`/${lang}/about/`}>{lang === 'zh' ? '全部包装照片' : 'All packing photos'}</a></p>
+  </section>
+</Base>
