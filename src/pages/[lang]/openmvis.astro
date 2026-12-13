@@ -1,0 +1,205 @@
+---
+import Base from "../../layouts/Base.astro";
+import Photo from "../../components/Photo.astro";
+import { Image } from 'astro:assets';
+import qr from '../../assets/wechat-qr.png';
+import '../../styles/openmvis.css';
+import { langs, t, company, tel, type Lang } from "../../data/site";
+import { om, links } from "../../data/openmvis";
+export function getStaticPaths() { return langs.map((lang) => ({ params: { lang } })); }
+const lang = Astro.params.lang as Lang;
+const notOurs = om.notOurs[lang];
+// config text per tab, built here: newline expressions inside <pre> trip the Astro compiler
+const code = om.tabs.map((tb) => ({ head: `# ${tb.file}${tb.part?.[lang] ?? ''}`, body: `\n${tb.yaml[lang]}\n\n`, cmd: ` mvis run -c ${tb.file}` }));
+---
+<Base lang={lang} path="openmvis/" title={om.title[lang]}>
+<div class="om">
+
+  <section class="om-hero">
+    <div class="wrap">
+      <div>
+        <p class="kicker">{om.heroKicker}</p>
+        <h1>{om.heroH[lang]}</h1>
+        <p>{om.heroP[lang]}</p>
+        <div class="btns">
+          <a class="btn" href={links.site} rel="noopener">openmvis.com{om.enOnly[lang]}</a>
+          <a class="btn ghost" href={links.github} rel="noopener">{om.btnGithub[lang]}</a>
+        </div>
+        <p style="margin:18px 0 0"><span class="pip"><span id="pipcmd">pip install pymvis</span><button type="button" data-copy="pipcmd" data-done={om.copied[lang]}>{om.copy[lang]}</button></span></p>
+      </div>
+      <figure>
+        <video src="/media/virig.mp4" poster="/media/virig.jpg" autoplay muted loop playsinline preload="metadata"></video>
+        <figcaption>{om.heroCap[lang]}, <span class="not-ours">{notOurs}</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="om-stats">
+    <div class="wrap">
+      {om.stats.map((s) => <div class="om-stat"><span class="num">{s.n}</span><small>{s.s[lang]}</small></div>)}
+    </div>
+  </div>
+
+  <section class="om-block">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="kicker">01 / OPENMVIS</p><h2>{om.whatH[lang]}</h2></div>
+        <p>{om.whatP[lang]}</p>
+      </div>
+      <div class="grid4">
+        {om.whatCards.map((c) => <div class="card"><h3>{c.h[lang]}</h3><ul>{c.items.map((i) => <li>{i[lang]}</li>)}</ul></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="om-block alt" id="boards">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="kicker">02 / BOARDS × TASKS</p><h2>{om.boardsH[lang]}</h2></div>
+        <p>{om.boardsP[lang]}</p>
+      </div>
+      <div class="matrix-wrap">
+        <table class="matrix">
+          <thead><tr>{om.cols.map((c) => <th>{c[lang]}</th>)}</tr></thead>
+          <tbody>
+            {om.rows.map((r) => (
+              <tr class={r.ok ? '' : 'off'}>
+                <td class="board"><Photo name={r.img} alt={r.name[lang]} width={168} /><span><b>{r.name[lang]}</b><small>{r.note[lang]}</small></span></td>
+                {[0, 1, 2, 3].map(() => <td class={r.ok ? 'y' : ''}>{r.ok ? '✓' : '—'}</td>)}
+                <td>{r.clip && <a class="clip" href={r.clip.href}>{r.clip.label[lang]}</a>}{!r.clip && <span class="muted">{r.pending?.[lang] ?? '—'}</span>}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="credit">{om.rowsNote[lang]}</p>
+
+      <div class="feature" id="d455">
+        <figure>
+          <video src="/media/d455.mp4" poster="/media/d455.jpg" muted loop playsinline preload="none" controls data-autoplay></video>
+          <figcaption>{om.d455.cap[lang]}</figcaption>
+        </figure>
+        <div>
+          <p class="kicker" style="color:var(--gd)">{om.d455.kicker[lang]}</p>
+          <h3>{om.d455.h[lang]}</h3>
+          <p>{om.d455.p[lang]}</p>
+          <p class="res">{om.medLabel[lang]} <span class="num">{om.d455.med}</span> {om.px[lang]}</p>
+          <p>{om.d455.board[lang]}, <span class="not-ours">{notOurs}</span></p>
+          <p><a class="clip" href={om.d455.link} rel="noopener">{om.d455.linkLabel[lang]}</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="om-block" id="gallery">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="kicker">03 / VIDEOS</p><h2>{om.galH[lang]}</h2></div>
+        <p>{om.galP[lang]}</p>
+      </div>
+      <div class="grid3">
+        {om.videos.map((v) => (
+          <figure class="vid">
+            <video src={`/media/${v.key}.mp4`} poster={`/media/${v.key}.jpg`} muted loop playsinline preload="none" data-autoplay></video>
+            <div class="meta">
+              <h3>{v.name}</h3>
+              <dl>
+                <dt>{om.lSensors[lang]}</dt><dd>{v.sensors[lang]}</dd>
+                <dt>{om.lTask[lang]}</dt><dd>{v.task[lang]}</dd>
+                <dt>{om.lBoard[lang]}</dt><dd>{v.board[lang]} <span class="not-ours">{notOurs}</span></dd>
+              </dl>
+              <p class="res">{om.medLabel[lang]} <span class="num">{v.med}</span> {om.px[lang]}</p>
+              <a class="more" href={v.link} rel="noopener">{v.linkLabel[lang]}</a>
+            </div>
+          </figure>
+        ))}
+      </div>
+      <p class="credit">{om.galCredit[lang]}</p>
+    </div>
+  </section>
+
+  <section class="om-block alt" id="steps">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="kicker">04 / HOW-TO</p><h2>{om.stepsH[lang]}</h2></div>
+        <p>{om.stepsP[lang]}</p>
+      </div>
+      <div class="tabs">
+        {om.tabs.map((tb, k) => [
+          <input type="radio" name="om-tab" id={`t${k + 1}`} checked={k === 0} />,
+          <label for={`t${k + 1}`}>{tb.label[lang]}</label>,
+        ])}
+        {om.tabs.map((tb, k) => (
+          <div class={`panel p${k + 1}`}>
+            <div>
+              <h3>{tb.h[lang]}</h3>
+              <p>{tb.p[lang]}</p>
+              <ol>{tb.steps.map((s) => <li>{s[lang]}</li>)}</ol>
+              <p class="pending">{tb.pending[lang]}</p>
+            </div>
+            <pre><code><span class="f">{code[k].head}</span>{code[k].body}<span class="f">$</span>{code[k].cmd}</code></pre>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="om-block" id="choose">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="kicker">05 / CHOOSING</p><h2>{om.chooseH[lang]}</h2></div>
+        <p>{om.chooseP[lang]}</p>
+      </div>
+      <table class="choose">
+        <thead><tr><th>{om.chooseHead[0][lang]}</th><th>{om.chooseHead[1][lang]}</th></tr></thead>
+        <tbody>{om.choose.map(([k, v]) => <tr><td>{k[lang]}</td><td>{v[lang]}</td></tr>)}</tbody>
+      </table>
+      <p style="margin-top:20px"><a class="btn" href={`/${lang}/boards/`}>{om.chooseBtn[lang]}</a></p>
+    </div>
+  </section>
+
+  <section class="om-block alt" id="faq">
+    <div class="wrap">
+      <div class="sec-head"><div><p class="kicker">06 / FAQ</p><h2>{om.faqH[lang]}</h2></div></div>
+      {om.faq.map(([q, a], k) => <details class="faq" open={k === 0}><summary>{q[lang]}</summary><p>{a[lang]}</p></details>)}
+    </div>
+  </section>
+
+  <section class="om-cta" id="contact">
+    <div class="wrap">
+      <div class="col">
+        <h2>{om.ctaBuyH[lang]}</h2>
+        <p>{company.contact[lang]}　<a href={`mailto:${company.email}`}>{company.email}</a></p>
+        <div class="ways">
+          <a class="tel num" href={tel}>{company.phone}</a>
+          <div><Image src={qr} alt={t.wechatScan[lang]} width={112} /><small>{t.wechatScan[lang]}</small></div>
+        </div>
+      </div>
+      <div class="col">
+        <h2>{om.ctaToolH[lang]}</h2>
+        <p>{om.ctaToolP[lang]}</p>
+        <div class="btns" style="margin-top:18px">
+          <a class="btn" href={links.github} rel="noopener">GitHub</a>
+          <a class="btn ghost" href={links.site} rel="noopener">openmvis.com{om.enOnly[lang]}</a>
+        </div>
+        <p class="credit" style="color:#8f897e;margin-top:22px">{om.credit[lang]}</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  // Gallery clips play only while on screen; copy button for the pip command.
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    const v = e.target as HTMLVideoElement;
+    if (e.isIntersecting) v.play().catch(() => {}); else v.pause();
+  }), { threshold: 0.3 });
+  document.querySelectorAll('video[data-autoplay]').forEach((v) => io.observe(v));
+  document.querySelectorAll<HTMLButtonElement>('button[data-copy]').forEach((b) => b.addEventListener('click', () => {
+    if (!navigator.clipboard) return;   // only on https / localhost
+    const txt = document.getElementById(b.dataset.copy!)!.textContent ?? '';
+    const was = b.textContent;
+    navigator.clipboard.writeText(txt).then(() => { b.textContent = b.dataset.done ?? was; setTimeout(() => (b.textContent = was), 1500); });
+  }));
+</script>
+</Base>

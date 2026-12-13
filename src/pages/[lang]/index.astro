@@ -6,6 +6,8 @@ export function getStaticPaths() { return langs.map((lang) => ({ params: { lang 
 const lang = Astro.params.lang as Lang;
 import { Image } from 'astro:assets';
 import qr from '../../assets/wechat-qr.png';
+import { om, links } from "../../data/openmvis";
+import "../../styles/openmvis.css";
 import { langs, t, company, tel, families, boardGroups, targetGroups, rooms, qc, packing, type Lang } from "../../data/site";
 const count = (id: string) => boardGroups.find((g) => g.id === id)!.items.length;
 const nTargets = targetGroups.reduce((s, g) => s + g.items.length, 0);
@@ -63,5 +65,22 @@ const index = [
     <p>{t.packP[lang]}</p>
     <Gallery items={packing.slice(0, 6)} lang={lang} h="9rem" />
     <p><a href={`/${lang}/about/`}>{lang === 'zh' ? '全部包装照片' : 'All packing photos'}</a></p>
+  </section>
+  <section class="wrap om">
+    <div class="om-teaser">
+      <div>
+        <h2>{om.title[lang]}</h2>
+        <p>{om.teaserP[lang]}</p>
+        <div class="btns">
+          <a class="btn" href={`/${lang}/openmvis/`}>{om.teaserBtn[lang]}</a>
+          <a class="btn ghost light" href={links.site} rel="noopener">openmvis.com</a>
+          <a class="btn ghost light" href={links.github} rel="noopener">GitHub</a>
+        </div>
+      </div>
+      <figure>
+        <video src="/media/d455.mp4" poster="/media/d455.jpg" autoplay muted loop playsinline preload="metadata"></video>
+        <figcaption>{om.teaserCap[lang]}</figcaption>
+      </figure>
+    </div>
   </section>
 </Base>

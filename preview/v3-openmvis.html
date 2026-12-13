@@ -37,7 +37,7 @@
       <p style="margin:18px 0 0"><span class="pip"><span id="pipcmd">pip install pymvis</span><button type="button" data-copy="pipcmd">复制</button></span></p>
     </div>
     <figure>
-      <video src="media/virig.mp4" poster="media/virig.jpg" autoplay muted loop playsinline preload="metadata"></video>
+      <video src="../public/media/virig.mp4" poster="../public/media/virig.jpg" autoplay muted loop playsinline preload="metadata"></video>
       <figcaption>VI-Rig（3 台相机 + 4 个 IMU）：OpenMVIS 从一段录像解出的三维场景。AprilGrid 6×6，<span class="not-ours">非睿点板</span></figcaption>
     </figure>
   </div>
@@ -94,7 +94,7 @@
 
     <div class="feature" id="d455">
       <figure style="margin:0">
-        <video src="media/d455.mp4" poster="media/d455.jpg" muted loop playsinline preload="none" data-autoplay controls></video>
+        <video src="../public/media/d455.mp4" poster="../public/media/d455.jpg" muted loop playsinline preload="none" data-autoplay controls></video>
         <figcaption>左：OpenMVIS 解出的三维场景，板子按解出的位置画出。右下：RGB 相机画面，蓝点是检测到的角点。</figcaption>
       </figure>
       <div>
@@ -117,7 +117,7 @@
     </div>
     <div class="grid3">
       <figure class="vid">
-        <video src="media/virig.mp4" poster="media/virig.jpg" muted loop playsinline preload="none" data-autoplay></video>
+        <video src="../public/media/virig.mp4" poster="../public/media/virig.jpg" muted loop playsinline preload="none" data-autoplay></video>
         <div class="meta">
           <h3>VI-Rig</h3>
           <dl><dt>传感器</dt><dd>3 台全局快门相机 + 4 个 IMU</dd><dt>标定</dt><dd>多相机 + 多 IMU，一次解出</dd><dt>板子</dt><dd>AprilGrid 6×6，码 88 mm <span class="not-ours">非睿点板</span></dd></dl>
@@ -126,7 +126,7 @@
         </div>
       </figure>
       <figure class="vid">
-        <video src="media/x6.mp4" poster="media/x6.jpg" muted loop playsinline preload="none" data-autoplay></video>
+        <video src="../public/media/x6.mp4" poster="../public/media/x6.jpg" muted loop playsinline preload="none" data-autoplay></video>
         <div class="meta">
           <h3>Insta360 X6</h3>
           <dl><dt>传感器</dt><dd>2 个背对背鱼眼（卷帘快门）+ IMU</dd><dt>标定</dt><dd>鱼眼 kb4 + 相机-IMU</dd><dt>板子</dt><dd>AprilGrid，显示在屏幕上 <span class="not-ours">非睿点板</span></dd></dl>
@@ -135,7 +135,7 @@
         </div>
       </figure>
       <figure class="vid">
-        <video src="media/l2pro.mp4" poster="media/l2pro.jpg" muted loop playsinline preload="none" data-autoplay></video>
+        <video src="../public/media/l2pro.mp4" poster="../public/media/l2pro.jpg" muted loop playsinline preload="none" data-autoplay></video>
         <div class="meta">
           <h3>XGRIDS Lixel L2 Pro</h3>
           <dl><dt>传感器</dt><dd>手持激光扫描仪：2 个约 190° 鱼眼 + 200 Hz IMU</dd><dt>标定</dt><dd>鱼眼 kb4 + 相机-IMU</dd><dt>板子</dt><dd>AprilGrid，显示在电视上 <span class="not-ours">非睿点板</span></dd></dl>
@@ -340,7 +340,7 @@ board:
 const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause()), { threshold: 0.3 });
 document.querySelectorAll('video[data-autoplay]').forEach(v => io.observe(v));
 document.querySelectorAll('button[data-copy]').forEach(b => b.addEventListener('click', () => {
-  navigator.clipboard?.writeText(document.getElementById(b.dataset.copy).textContent).then(() => { b.textContent = '已复制'; setTimeout(() => b.textContent = '复制', 1500); });
+  navigator.clipboard && navigator.clipboard.writeText(document.getElementById(b.dataset.copy).textContent).then(() => { b.textContent = '已复制'; setTimeout(() => b.textContent = '复制', 1500); });
 }));
 </script>
 </body>
