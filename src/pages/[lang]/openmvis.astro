@@ -6,6 +6,7 @@ import qr from '../../assets/wechat-qr.png';
 import '../../styles/openmvis.css';
 import { langs, t, company, tel, type Lang } from "../../data/site";
 import { om, links } from "../../data/openmvis";
+import AutoplayVideos from "../../components/AutoplayVideos.astro";
 export function getStaticPaths() { return langs.map((lang) => ({ params: { lang } })); }
 const lang = Astro.params.lang as Lang;
 const notOurs = om.notOurs[lang];
@@ -66,7 +67,7 @@ const code = om.tabs.map((tb) => ({ head: `# ${tb.file}${tb.part?.[lang] ?? ''}`
               <tr class={r.ok ? '' : 'off'}>
                 <td class="board"><Photo name={r.img} alt={r.name[lang]} width={168} /><span><b>{r.name[lang]}</b><small>{r.note[lang]}</small></span></td>
                 {[0, 1, 2, 3].map(() => <td class={r.ok ? 'y' : ''}>{r.ok ? '✓' : '—'}</td>)}
-                <td>{r.clip && <a class="clip" href={r.clip.href}>{r.clip.label[lang]}</a>}{!r.clip && <span class="muted">{r.pending?.[lang] ?? '—'}</span>}</td>
+                <td>{r.clip ? <a class="clip" href={r.clip.href}>{r.clip.label[lang]}</a> : <span class="muted">—</span>}</td>
               </tr>
             ))}
           </tbody>
@@ -74,20 +75,22 @@ const code = om.tabs.map((tb) => ({ head: `# ${tb.file}${tb.part?.[lang] ?? ''}`
       </div>
       <p class="credit">{om.rowsNote[lang]}</p>
 
-      <div class="feature" id="d455">
-        <figure>
-          <video src="/media/d455.mp4" poster="/media/d455.jpg" muted loop playsinline preload="none" controls data-autoplay></video>
-          <figcaption>{om.d455.cap[lang]}</figcaption>
-        </figure>
-        <div>
-          <p class="kicker" style="color:var(--gd)">{om.d455.kicker[lang]}</p>
-          <h3>{om.d455.h[lang]}</h3>
-          <p>{om.d455.p[lang]}</p>
-          <p class="res">{om.medLabel[lang]} <span class="num">{om.d455.med}</span> {om.px[lang]}</p>
-          <p>{om.d455.board[lang]}, <span class="not-ours">{notOurs}</span></p>
-          <p><a class="clip" href={om.d455.link} rel="noopener">{om.d455.linkLabel[lang]}</a></p>
+      {(['d455', 'alg'] as const).map((key) => { const f = om[key]; return (
+        <div class="feature" id={key}>
+          <figure>
+            <video src={`/media/${key}.mp4`} poster={`/media/${key}.jpg`} muted loop playsinline preload="none" controls data-autoplay></video>
+            <figcaption>{f.cap[lang]}</figcaption>
+          </figure>
+          <div>
+            <p class="kicker" style="color:var(--gd)">{f.kicker[lang]}</p>
+            <h3>{f.h[lang]}</h3>
+            <p>{f.p[lang]}</p>
+            <p class="res">{om.medLabel[lang]} <span class="num">{f.med}</span> {om.px[lang]}</p>
+            <p>{f.board[lang]}, <span class="not-ours">{notOurs}</span></p>
+            <p><a class="clip" href={f.link} rel="noopener">{f.linkLabel[lang]}</a></p>
+          </div>
         </div>
-      </div>
+      ); })}
     </div>
   </section>
 
@@ -187,14 +190,10 @@ const code = om.tabs.map((tb) => ({ head: `# ${tb.file}${tb.part?.[lang] ?? ''}`
     </div>
   </section>
 </div>
+<AutoplayVideos />
 
 <script>
-  // Gallery clips play only while on screen; copy button for the pip command.
-  const io = new IntersectionObserver((es) => es.forEach((e) => {
-    const v = e.target as HTMLVideoElement;
-    if (e.isIntersecting) v.play().catch(() => {}); else v.pause();
-  }), { threshold: 0.3 });
-  document.querySelectorAll('video[data-autoplay]').forEach((v) => io.observe(v));
+  // Copy button for the pip command.
   document.querySelectorAll<HTMLButtonElement>('button[data-copy]').forEach((b) => b.addEventListener('click', () => {
     if (!navigator.clipboard) return;   // only on https / localhost
     const txt = document.getElementById(b.dataset.copy!)!.textContent ?? '';

@@ -130,6 +130,12 @@ table.spec { width: 100%; border-collapse: collapse; margin-top: 40px; font-size
 .om-teaser > * { min-width: 0; }
 .om-teaser video { display: block; width: 100%; background: #05070a; }
 
+/* home: row of clip previews under the OpenMVIS teaser */
+.previews-h { margin: 44px 0 14px; font-size: 18px; }
+a.tile { color: inherit; text-decoration: none; display: block; }
+a.tile:hover h3 { color: var(--gold); }
+.tile .ph video { width: 100%; height: 100%; object-fit: cover; display: block; background: #05070a; }
+
 /* dark contact band */
 .cta { background: var(--ink); color: #fff; }
 main > section.cta { padding-block: 64px; }

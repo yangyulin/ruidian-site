@@ -43,10 +43,10 @@ export const om = {
   rows: [
     { img: 'chess-plain', name: n('棋盘格', 'Chessboard'), note: n('整块板要在画面里才能识别', 'The whole board must be in view'), ok: true, clip: { href: '#d455', label: n('D455 视频 ↓', 'D455 video ↓') } },
     { img: 'multi-panel', name: n('AprilGrid', 'AprilGrid'), note: n('每个码有编号，露出一部分也能识别', 'Every tag has an ID, so a partial view still works'), ok: true, clip: { href: '#gallery', label: n('3 段视频 ↓', '3 videos ↓') } },
-    { img: 'tag-strip', name: n('ChArUco', 'ChArUco'), note: n('棋盘格的精度，加上码的编号', 'Chessboard corners plus marker IDs'), ok: true, pending: n('视频待补', 'video to come') },
+    { img: 'tag-strip', name: n('ChArUco', 'ChArUco'), note: n('棋盘格的精度，加上码的编号', 'Chessboard corners plus marker IDs'), ok: true, clip: { href: '#alg', label: n('ALG 视频 ↓', 'ALG video ↓') } },
     { img: 'coded-blocks', name: n('ArUco', 'ArUco'), note: n('单码或码阵', 'Single markers or marker grids'), ok: true },
     { img: 'dots-large', name: n('圆点板、三维靶标', 'Dot boards, 3D targets'), note: n('OpenMVIS 暂不支持', 'Not supported by OpenMVIS yet'), ok: false },
-  ] as { img: string; name: L; note: L; ok: boolean; clip?: { href: string; label: L }; pending?: L }[],
+  ] as { img: string; name: L; note: L; ok: boolean; clip?: { href: string; label: L } }[],
   rowsNote: n('左列照片是睿点的同类产品，只作板型示意。', 'Photos show Ruidian boards of each type, for illustration.'),
 
   d455: {
@@ -60,6 +60,18 @@ export const om = {
     linkLabel: n('D455 设备页（英文）→', 'D455 device page →'),
     cap: n('左：OpenMVIS 解出的三维场景，板子按解出的位置画出。右下：RGB 相机画面，蓝点是检测到的角点。',
            'Left: the 3D scene OpenMVIS solved, with the board drawn where it was solved. Bottom right: the RGB camera, blue dots are the detected corners.'),
+  },
+  alg: {
+    kicker: n('ChArUco · 双目-IMU', 'ChArUco · stereo-IMU'),
+    h: n('ALG AVS115D-Y：卷帘快门双目 + IMU，一块 ChArUco', 'ALG AVS115D-Y: rolling-shutter stereo + IMU, one ChArUco board'),
+    p: n('手持双目模组在 ChArUco 板前移动。OpenMVIS 一次解出两台相机和 IMU 的内参、外参、时间偏移，以及每台相机的卷帘读出时间。',
+         'A hand-held stereo module moved in front of a ChArUco board. OpenMVIS solved both cameras and the IMU together: intrinsics, extrinsics, time offsets and each camera\'s rolling-shutter readout.'),
+    med: '0.17',
+    board: n('ChArUco 14×9 格，方格 40 mm，码 30 mm', 'ChArUco, 14×9 squares, 40 mm squares, 30 mm markers'),
+    link: 'https://openmvis.com/devices/alg-avs115d/',
+    linkLabel: n('设备页（英文）→', 'Device page →'),
+    cap: n('左：OpenMVIS 解出的三维场景，ChArUco 板按解出的位置画出。右下：cam0 画面和检测到的角点。数据：ALG Tech（艾利光），CC BY 4.0',
+           'Left: the 3D scene OpenMVIS solved, with the ChArUco board drawn where it was solved. Bottom right: cam0 with the detected corners. Data: ALG Tech, CC BY 4.0'),
   },
   medLabel: n('重投影误差中位数', 'Reprojection median'),
   px: n('像素', 'px'),
@@ -75,8 +87,8 @@ export const om = {
     { key: 'l2pro', name: 'XGRIDS Lixel L2 Pro', med: '0.37', link: 'https://openmvis.com/devices/xgrids-lixel-l2-pro/', linkLabel: n('设备页（英文）→', 'Device page →'),
       sensors: n('手持激光扫描仪：2 个约 190° 鱼眼 + 200 Hz IMU', 'Handheld LiDAR scanner: 2 fisheyes of about 190° + 200 Hz IMU'), task: n('鱼眼 kb4 + 相机-IMU', 'Fisheye kb4 + camera-IMU'), board: n('AprilGrid，显示在电视上', 'AprilGrid on a TV') },
   ],
-  galCredit: n('视频与数据：OpenMVIS，CC BY 4.0。误差为各设备页所列的一次标定结果（X6 为前镜头录像，L2 Pro 为第 2 段录像）。',
-               'Videos and data: OpenMVIS, CC BY 4.0. Errors are one run each as listed on the device pages (X6: front-lens recording; L2 Pro: recording 2).'),
+  galCredit: n('视频与数据：OpenMVIS，CC BY 4.0。板子按 OpenMVIS 解出的位置画在三维场景里。误差为各设备页所列的一次标定结果（X6 为前镜头录像，L2 Pro 为第 2 段录像）。',
+               'Videos and data: OpenMVIS, CC BY 4.0. Boards are drawn in the 3D scene where OpenMVIS solved them. Errors are one run each as listed on the device pages (X6: front-lens recording; L2 Pro: recording 2).'),
 
   stepsH: n('分步示例', 'Step by step'),
   stepsP: n('板子参数按睿点出厂图纸填写。下面的数值只是示例。', 'Fill in the board values from the Ruidian drawing. The numbers below are examples.'),
@@ -139,6 +151,14 @@ export const om = {
   teaserP: n('OpenMVIS 是开源的标定工具箱，做单相机、多相机、鱼眼和相机-IMU 标定，读棋盘格、AprilGrid、ChArUco 和 ArUco 平面板。视频是 RealSense D455 的标定：一块棋盘格，3 台相机加 IMU 一次解出。',
              'OpenMVIS is an open-source calibration toolbox for single cameras, multi-camera rigs, fisheyes and camera-IMU systems, reading chessboard, AprilGrid, ChArUco and ArUco boards. The video shows a RealSense D455: one chessboard, 3 cameras and an IMU solved together.'),
   teaserBtn: n('查看标定教程', 'See the how-to'),
+  previewsH: n('实拍标定：棋盘格、AprilGrid、ChArUco', 'Real calibrations: chessboard, AprilGrid, ChArUco'),
+  previewNote: n('数据：OpenMVIS；ALG 数据：ALG Tech。CC BY 4.0，均非睿点板。', 'Data: OpenMVIS; ALG data: ALG Tech. CC BY 4.0; none of these boards is Ruidian\'s.'),
+  previews: [
+    { key: 'd455', board: n('棋盘格', 'Chessboard'), dev: 'RealSense D455', href: '#d455' },
+    { key: 'virig', board: n('AprilGrid', 'AprilGrid'), dev: 'VI-Rig', href: '#gallery' },
+    { key: 'x6', board: n('AprilGrid · 鱼眼', 'AprilGrid · fisheye'), dev: 'Insta360 X6', href: '#gallery' },
+    { key: 'alg', board: n('ChArUco', 'ChArUco'), dev: 'ALG AVS115D-Y', href: '#alg' },
+  ],
   teaserCap: n('OpenMVIS 解出的三维场景和 RGB 相机画面。棋盘格显示在屏幕上，非睿点板。视频：OpenMVIS，CC BY 4.0',
                'The 3D scene OpenMVIS solved, with the RGB camera view. The chessboard is on a screen, not a Ruidian board. Video: OpenMVIS, CC BY 4.0'),
 };

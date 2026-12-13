@@ -5,6 +5,7 @@ import Photo from "../../components/Photo.astro";
 import { Image } from 'astro:assets';
 import qr from '../../assets/wechat-qr.png';
 import { om, links } from "../../data/openmvis";
+import AutoplayVideos from "../../components/AutoplayVideos.astro";
 import { langs, t, company, tel, families, targetGroups, qc, packing, home, type Lang } from "../../data/site";
 export function getStaticPaths() { return langs.map((lang) => ({ params: { lang } })); }
 const lang = Astro.params.lang as Lang;
@@ -140,8 +141,19 @@ const finest = Math.min(...families.map((f) => f.acc));
           <figcaption>{om.teaserCap[lang]}</figcaption>
         </figure>
       </div>
+      <h3 class="previews-h">{om.previewsH[lang]}</h3>
+      <div class="grid4 previews">
+        {om.previews.map((v) => (
+          <a class="tile" href={`/${lang}/openmvis/${v.href}`}>
+            <div class="ph"><video src={`/media/${v.key}.mp4`} poster={`/media/${v.key}.jpg`} muted loop playsinline preload="none" data-autoplay></video></div>
+            <h3>{v.board[lang]}</h3><p>{v.dev}</p>
+          </a>
+        ))}
+      </div>
+      <p class="spec-note">{om.previewNote[lang]}</p>
     </div>
   </section>
+  <AutoplayVideos />
 
   <section class="cta" id="contact">
     <div class="wrap">

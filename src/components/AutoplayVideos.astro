@@ -1,0 +1,10 @@
+---
+// Plays every <video data-autoplay> only while it is on screen (keeps the page light; one copy per page).
+---
+<script>
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    const v = e.target as HTMLVideoElement;
+    if (e.isIntersecting) v.play().catch(() => {}); else v.pause();
+  }), { threshold: 0.3 });
+  document.querySelectorAll('video[data-autoplay]').forEach((v) => io.observe(v));
+</script>
