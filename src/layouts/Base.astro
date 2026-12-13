@@ -4,7 +4,7 @@ import '../styles/site.css';
 import { Image } from 'astro:assets';
 import logo from '../assets/logo.png';
 import qr from '../assets/wechat-qr.png';
-import { company, nav, t, tel, type Lang } from '../data/site';
+import { company, home, nav, t, tel, type Lang } from '../data/site';
 interface Props { lang: Lang; path?: string; title?: string }
 const { lang, path = '', title } = Astro.props;
 const other: Lang = lang === 'zh' ? 'en' : 'zh';
@@ -27,16 +27,19 @@ const pageTitle = title ? `${title}${lang === 'zh' ? '｜' : ' | '}${company.nam
   <header class="top">
     <div class="top-row wrap">
       <a class="brand" href={`/${lang}/`}>
-        <Image src={logo} alt="" width={96} class="logo" loading="eager" />
-        <span><b>{company.name[lang]}</b><small>{company.legal[lang]}</small></span>
+        <Image src={logo} alt="" width={76} class="logo" loading="eager" />
+        <b>{company.name[lang]}</b>
       </a>
-      <p class="hotline">{t.hotline[lang]} <a href={tel}>{company.phone}</a></p>
+      <nav aria-label="Main">
+        <a href={`/${lang}/`} aria-current={path === '' ? 'page' : undefined}>{lang === 'zh' ? '首页' : 'Home'}</a>
+        {nav.map((n) => <a href={`/${lang}/${n.path}`} aria-current={path === n.path ? 'page' : undefined}>{n.label[lang]}</a>)}
+      </nav>
+      <div class="top-right">
+        <a class="lang" href={`/${other}/${path}`} lang={other === 'zh' ? 'zh-CN' : 'en'}>{t.other[lang]}</a>
+        <a class="tel" href={tel} title={t.hotline[lang]}>{company.phone}</a>
+        <a class="btn" href={`/${lang}/contact/`}>{home.quoteBtn[lang]}</a>
+      </div>
     </div>
-    <nav class="wrap" aria-label="Main">
-      <a href={`/${lang}/`} aria-current={path === '' ? 'page' : undefined}>{lang === 'zh' ? '首页' : 'Home'}</a>
-      {nav.map((n) => <a href={`/${lang}/${n.path}`} aria-current={path === n.path ? 'page' : undefined}>{n.label[lang]}</a>)}
-      <a class="lang" href={`/${other}/${path}`} lang={other === 'zh' ? 'zh-CN' : 'en'}>{t.other[lang]}</a>
-    </nav>
   </header>
   <main><slot /></main>
   <footer class="foot">

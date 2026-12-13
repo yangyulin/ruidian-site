@@ -1,86 +1,158 @@
 ---
+// v3 home: one long page in numbered sections (plan: mira docs/plans/ruidian-collab/website/README.md, v3).
 import Base from "../../layouts/Base.astro";
 import Photo from "../../components/Photo.astro";
-import Gallery from "../../components/Gallery.astro";
-export function getStaticPaths() { return langs.map((lang) => ({ params: { lang } })); }
-const lang = Astro.params.lang as Lang;
 import { Image } from 'astro:assets';
 import qr from '../../assets/wechat-qr.png';
 import { om, links } from "../../data/openmvis";
-import "../../styles/openmvis.css";
-import { langs, t, company, tel, families, boardGroups, targetGroups, rooms, qc, packing, type Lang } from "../../data/site";
-const count = (id: string) => boardGroups.find((g) => g.id === id)!.items.length;
-const nTargets = targetGroups.reduce((s, g) => s + g.items.length, 0);
-const index = [
-  { href: 'boards/', img: 'nir-chess', name: t.idxBoards, n: t.idxBoardsN[lang] },
-  { href: 'boards/#other', img: 'backlit-red', name: t.idxOther, n: `${count('other')} ${t.items[lang]}` },
-  { href: 'boards/#smt', img: 'cpk-qfp', name: t.idxSmt, n: `${count('smt')} ${t.items[lang]}` },
-  { href: 'boards/#stands', img: 'stand-diamond', name: t.idxStands, n: `${count('stands')} ${t.items[lang]}` },
-  { href: 'targets/', img: 'corner-b', name: t.idxTargets, n: `${nTargets} ${t.items[lang]}` },
-  { href: 'rooms/', img: 'room-robots', name: t.idxRooms, n: '' },
-  { href: 'about/', img: 'qc-vmm', name: t.idxQc, n: '' },
-];
+import { langs, t, company, tel, families, targetGroups, qc, packing, home, type Lang } from "../../data/site";
+export function getStaticPaths() { return langs.map((lang) => ({ params: { lang } })); }
+const lang = Astro.params.lang as Lang;
+const pad = (k: number) => String(k + 1).padStart(2, '0');
+const factory = [...qc, ...packing.filter((p) => ['pack-case-yellow', 'pack-cases-row', 'pack-crate-board'].includes(p.img))];
+const finest = Math.min(...families.map((f) => f.acc));
 ---
 <Base lang={lang}>
-  <section class="wrap intro">
-    <div>
-      <h1>{t.homeH[lang]}</h1>
-      <p class="lead">{t.homeP[lang]}</p>
-      <p class="reach"><a class="btn" href={tel}>{t.lPhone[lang]} {company.phone}</a> <a href={`mailto:${company.email}?subject=${encodeURIComponent(t.mailSubject[lang])}`}>{company.email}</a></p>
-    </div>
-    <figure class="intro-qr">
-      <Image src={qr} alt={t.wechatScan[lang]} width={168} loading="eager" />
-      <figcaption>{t.wechatScan[lang]}<br />{company.contact[lang]}</figcaption>
-    </figure>
-  </section>
-
-  <section class="wrap">
-    <h2 class="sr">{t.indexH[lang]}</h2>
-    <ul class="index">
-      {index.map((c, k) => (
-        <li class={k === 0 ? 'index-lead' : ''}>
-          <a href={`/${lang}/${c.href}`}>
-            <Photo name={c.img} alt="" width={k === 0 ? 900 : 520} eager={k < 3} />
-            <span class="index-name">{c.name[lang]}</span>
-            {c.n && <span class="index-n">{c.n}</span>}
-          </a>
-        </li>
-      ))}
-    </ul>
-  </section>
-
-  <section class="wrap room">
-    <Photo name="room-walls" alt={rooms[0].name[lang]} width={1100} cls="room-img" />
-    <div class="room-text">
-      <h2>{t.roomH[lang]}</h2>
-      <p>{t.roomP[lang]}</p>
-      <ul class="plain">{rooms.map((r) => <li><a href={`/${lang}/rooms/`}>{r.name[lang]}</a></li>)}</ul>
-    </div>
-  </section>
-
-  <section class="wrap">
-    <h2>{t.qcH[lang]}</h2>
-    <Gallery items={qc} lang={lang} h="9rem" />
-    <h2>{t.packH[lang]}</h2>
-    <p>{t.packP[lang]}</p>
-    <Gallery items={packing.slice(0, 6)} lang={lang} h="9rem" />
-    <p><a href={`/${lang}/about/`}>{lang === 'zh' ? '全部包装照片' : 'All packing photos'}</a></p>
-  </section>
-  <section class="wrap om">
-    <div class="om-teaser">
+  <section class="hero">
+    <div class="wrap">
       <div>
-        <h2>{om.title[lang]}</h2>
-        <p>{om.teaserP[lang]}</p>
-        <div class="btns">
-          <a class="btn" href={`/${lang}/openmvis/`}>{om.teaserBtn[lang]}</a>
-          <a class="btn ghost light" href={links.site} rel="noopener">openmvis.com</a>
-          <a class="btn ghost light" href={links.github} rel="noopener">GitHub</a>
-        </div>
+        <p class="kicker">{home.heroKicker}</p>
+        <h1>{home.heroH.map((x) => <span>{x[lang]}</span>)}</h1>
+        <p>{home.heroP[lang]}</p>
+        <div class="tags">{home.heroTags.map((x) => <span>{x[lang]}</span>)}</div>
       </div>
       <figure>
-        <video src="/media/d455.mp4" poster="/media/d455.jpg" autoplay muted loop playsinline preload="metadata"></video>
-        <figcaption>{om.teaserCap[lang]}</figcaption>
+        <Photo name="room-bay" alt={home.heroCap[lang]} width={900} eager />
+        <figcaption>{home.heroCap[lang]}</figcaption>
       </figure>
+    </div>
+  </section>
+
+  <div class="stats">
+    <div class="wrap">
+      <div class="stat"><span class="num">{company.founded}</span><small>{home.statFounded[lang]}</small></div>
+      <div class="stat"><span class="num">{families.length}</span><small>{home.statMaterials[lang]}</small></div>
+      <div class="stat"><span class="num">{finest}</span><small>{home.statAcc[lang]}</small></div>
+      <div class="stat"><span class="num">{targetGroups.length}</span><small>{home.statTargets[lang]}</small></div>
+    </div>
+  </div>
+
+  <section class="block" id="about">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="kicker">01 / RUIDIAN</p><h2>{t.aboutH[lang]}</h2></div>
+        <p>{home.aboutSub[lang]}</p>
+      </div>
+      <p class="intro-p">{home.aboutP[lang]}</p>
+      <div class="grid4">
+        {home.aboutCards.map((c, k) => (
+          <figure class="tile"><div class="ph"><Photo name={c.img} alt="" width={480} /></div><h3><span class="num n">{pad(k)}</span>{c.h[lang]}</h3><p>{c.p[lang]}</p></figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="block alt" id="factory">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="kicker">02 / RUIDIAN</p><h2>{home.factoryH[lang]}</h2></div>
+        <p>{home.factorySub[lang]}</p>
+      </div>
+      <div class="grid4">
+        {factory.map((c, k) => (
+          <figure class="tile"><div class="ph"><Photo name={c.img} alt="" width={480} /></div><h3><span class="num n">{pad(k)}</span>{c.name[lang]}</h3></figure>
+        ))}
+      </div>
+      <p style="margin-top:24px"><a href={`/${lang}/about/`}>{home.factoryMore[lang]}</a></p>
+    </div>
+  </section>
+
+  <section class="block" id="products">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="kicker">03 / RUIDIAN</p><h2>{home.productsH[lang]}</h2></div>
+        <p>{home.productsSub[lang]}</p>
+      </div>
+      <div class="grid3">
+        {home.products.map((p) => (
+          <div class="prod">
+            <div class="ph"><Photo name={p.img} alt="" width={640} /></div>
+            <div class="body"><h3>{p.h[lang]}</h3><ul>{p.li.map((x) => <li>{x[lang]}</li>)}</ul><a class="more" href={`/${lang}/${p.href}`}>{p.more[lang]}</a></div>
+          </div>
+        ))}
+      </div>
+      <table class="spec">
+        <thead><tr><th>{t.colMaterial[lang]}</th><th>{t.colAcc[lang]}</th><th>{t.colLight[lang]}</th><th class="hide-m">{t.colNote[lang]}</th></tr></thead>
+        <tbody>
+          {families.map((f) => (
+            <tr><td><a href={`/${lang}/boards/#${f.id}`}>{f.name[lang]}</a></td><td class="num">{f.acc} mm</td><td>{f.light[lang]}</td><td class="hide-m">{f.note?.[lang] ?? ''}</td></tr>
+          ))}
+        </tbody>
+      </table>
+      <p class="spec-note">{home.specNote[lang]}</p>
+    </div>
+  </section>
+
+  <section class="block alt" id="applications">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="kicker">04 / RUIDIAN</p><h2>{home.appsH[lang]}</h2></div>
+        <p>{home.appsSub[lang]}</p>
+      </div>
+      <div class="grid4">
+        {home.apps.map((c) => (
+          <figure class="tile"><div class="ph"><Photo name={c.img} alt="" width={480} /></div><h3>{c.h[lang]}</h3><p>{c.p[lang]}</p></figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="process">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="kicker">05 / RUIDIAN</p><h2>{home.processH[lang]}</h2></div>
+        <p>{home.processSub[lang]}</p>
+      </div>
+      <div class="grid4">
+        {home.steps.map((c, k) => (
+          <figure class="tile"><div class="ph"><span class="badge num">{k + 1}</span><Photo name={c.img} alt="" width={480} /></div><h3>{c.h[lang]}</h3><p>{c.p[lang]}</p></figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="block alt" id="openmvis">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="kicker">06 / OPENMVIS</p><h2>{om.title[lang]}</h2></div>
+      </div>
+      <div class="om-teaser">
+        <div>
+          <p>{om.teaserP[lang]}</p>
+          <div class="btns">
+            <a class="btn" href={`/${lang}/openmvis/`}>{om.teaserBtn[lang]}</a>
+            <a class="btn ghost light" href={links.site} rel="noopener">openmvis.com</a>
+            <a class="btn ghost light" href={links.github} rel="noopener">GitHub</a>
+          </div>
+        </div>
+        <figure>
+          <video src="/media/d455.mp4" poster="/media/d455.jpg" autoplay muted loop playsinline preload="metadata"></video>
+          <figcaption>{om.teaserCap[lang]}</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" id="contact">
+    <div class="wrap">
+      <div>
+        <h2>{home.ctaH[lang]}</h2>
+        <p>{company.contact[lang]}　<a href={`mailto:${company.email}?subject=${encodeURIComponent(t.mailSubject[lang])}`}>{company.email}</a>　{company.address[lang]}</p>
+      </div>
+      <div class="ways">
+        <a class="tel num" href={tel}>{company.phone}</a>
+        <div><Image src={qr} alt={t.wechatScan[lang]} width={112} /><small>{t.wechatScan[lang]}</small></div>
+      </div>
     </div>
   </section>
 </Base>
