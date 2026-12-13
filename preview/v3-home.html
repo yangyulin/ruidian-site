@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>睿点视觉｜标定板、三维靶标、标定间（v3 预览）</title>
+<style>
+@font-face { font-family: "Archivo"; src: url(archivo-wdth.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+:root {
+  --ink: #151310; --text: #201d19; --muted: #6b665e; --paper: #fff; --cream: #f2efe8; --line: #e2ddd3;
+  --gold: #c9a14a; --gold-dark: #8a6a1f;
+  --latin: "Archivo", system-ui, sans-serif; --cjk: "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  --w: 1200px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body { margin: 0; color: var(--text); background: var(--paper); font: 400 15px/1.8 var(--latin), var(--cjk); }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+.wrap { max-width: var(--w); margin: 0 auto; padding: 0 24px; }
+.num { font-family: var(--latin); font-stretch: 70%; font-weight: 800; font-variant-numeric: tabular-nums; }
+
+/* header */
+header { position: sticky; top: 0; z-index: 10; background: var(--ink); color: #fff; }
+header .wrap { display: flex; align-items: center; gap: 32px; height: 64px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.brand img { width: 38px; height: 38px; }
+.brand b { font-size: 17px; letter-spacing: .04em; color: var(--gold); }
+nav { display: flex; gap: 26px; margin-left: auto; font-size: 14px; }
+nav a { text-decoration: none; color: #d8d3c8; }
+nav a:hover { color: var(--gold); }
+.hdr-right { display: flex; align-items: center; gap: 18px; font-size: 13px; color: #b5afa3; }
+.hdr-right .tel { color: #fff; font-size: 18px; text-decoration: none; }
+.btn { display: inline-block; background: var(--gold); color: var(--ink); font-weight: 700; padding: 8px 16px; text-decoration: none; font-size: 14px; }
+
+/* hero */
+.hero { background: var(--ink) radial-gradient(circle at 75% 40%, #2a2620 0, #151310 60%); color: #fff; }
+.hero .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; padding-top: 72px; padding-bottom: 72px; }
+.kicker { font: 600 12px/1 var(--latin); letter-spacing: .14em; color: var(--gold); margin: 0 0 14px; }
+.hero h1 { font-size: clamp(30px, 4vw, 48px); line-height: 1.25; margin: 0 0 18px; font-weight: 800; }
+.hero p { color: #cfc9bd; max-width: 34em; margin: 0 0 24px; }
+.tags { display: flex; flex-wrap: wrap; gap: 10px 22px; padding: 18px 0 0; border-top: 1px solid #3a352d; font-size: 14px; color: #e6e0d4; }
+.tags span::before { content: ""; display: inline-block; width: 8px; height: 8px; background: var(--gold); margin-right: 8px; transform: translateY(-1px); }
+.hero figure { margin: 0; justify-self: end; }
+.hero figure img { width: 100%; max-width: 620px; border: 1px solid #3a352d; }
+.hero figcaption { font-size: 12px; color: #8f897e; margin-top: 8px; }
+
+/* stats strip */
+.stats { background: var(--cream); }
+.stats .wrap { display: grid; grid-template-columns: repeat(4, 1fr); }
+.stat { display: flex; align-items: center; gap: 14px; padding: 22px 0 22px 24px; border-left: 1px solid var(--line); }
+.stat:first-child { border-left: 0; padding-left: 0; }
+.stat .num { font-size: 40px; line-height: 1; color: var(--ink); }
+.stat small { font-size: 13px; line-height: 1.4; color: var(--muted); }
+
+/* sections */
+section.block { padding: 88px 0; }
+section.alt { background: var(--cream); }
+.sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 36px; }
+.sec-head .kicker { color: var(--gold-dark); }
+.sec-head h2 { margin: 0; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.15; font-weight: 800; color: var(--ink); }
+.sec-head h2::after { content: ""; display: block; width: 56px; height: 6px; margin-top: 16px;
+  background: repeating-linear-gradient(-45deg, var(--ink) 0 6px, var(--gold) 6px 12px); }
+.sec-head > p { margin: 0; max-width: 26em; color: var(--muted); font-size: 14px; text-align: right; }
+.intro { max-width: 46em; font-size: 16px; margin: 0 0 36px; }
+
+.grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.card { margin: 0; }
+.card .ph { overflow: hidden; background: #e9e5dc; aspect-ratio: 4 / 3; }
+.card .ph img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+.card:hover .ph img { transform: scale(1.04); }
+.card h3 { margin: 12px 0 2px; font-size: 16px; color: var(--ink); }
+.card h3 .n { color: var(--gold-dark); margin-right: 8px; font-size: 15px; }
+.card p { margin: 0; font-size: 13px; line-height: 1.6; color: var(--muted); }
+
+/* products */
+.prod { background: #fff; border: 1px solid var(--line); display: flex; flex-direction: column; }
+.prod .ph { aspect-ratio: 4 / 3; overflow: hidden; }
+.prod .ph img { width: 100%; height: 100%; object-fit: cover; }
+.prod .body { padding: 20px 22px 24px; display: flex; flex-direction: column; flex: 1; }
+.prod h3 { margin: 0 0 10px; font-size: 22px; color: var(--ink); }
+.prod ul { margin: 0 0 18px; padding: 0; list-style: none; font-size: 14px; }
+.prod li { padding: 6px 0; border-bottom: 1px solid var(--line); }
+.prod li::before { content: ""; display: inline-block; width: 6px; height: 6px; background: var(--gold); margin-right: 10px; transform: translateY(-2px); }
+.prod a.more { margin-top: auto; font-weight: 700; color: var(--gold-dark); text-decoration: none; font-size: 14px; }
+
+table.spec { width: 100%; border-collapse: collapse; margin-top: 40px; font-size: 14px; background: #fff; }
+.spec th { text-align: left; background: var(--ink); color: #fff; font-weight: 600; padding: 10px 14px; }
+.spec td { padding: 9px 14px; border-bottom: 1px solid var(--line); }
+.spec td.num { font-size: 17px; font-weight: 700; }
+.spec-note { font-size: 12px; color: var(--muted); margin-top: 8px; }
+
+/* steps */
+.steps { counter-reset: s; }
+.step .ph { position: relative; }
+.step .badge { position: absolute; left: 0; top: 0; background: var(--gold); color: var(--ink); font-size: 26px; width: 48px; height: 48px; display: grid; place-items: center; }
+
+/* openmvis */
+.mvis { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+.mvis pre { background: var(--ink); color: #e6e0d4; padding: 20px 22px; font-size: 13px; line-height: 1.7; overflow: auto; margin: 0; }
+.mvis pre b { color: var(--gold); font-weight: 400; }
+
+/* cta + footer */
+.cta { background: var(--ink); color: #fff; padding: 72px 0; }
+.cta .wrap { display: flex; justify-content: space-between; align-items: center; gap: 40px; }
+.cta h2 { font-size: clamp(28px, 3.4vw, 40px); margin: 0 0 8px; }
+.cta p { color: #cfc9bd; margin: 0; }
+.cta .ways { display: flex; gap: 28px; align-items: center; }
+.cta .tel { font-size: 30px; color: var(--gold); text-decoration: none; }
+.cta .qr { background: #fff; padding: 6px; width: 112px; }
+.cta .qr + small { display: block; font-size: 12px; color: #8f897e; margin-top: 6px; text-align: center; }
+footer { background: #0d0c0a; color: #8f897e; font-size: 13px; padding: 28px 0; }
+footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+footer a { color: #cfc9bd; }
+.draft { background: #5a1d1d; color: #ffd9d9; text-align: center; font-size: 12px; padding: 4px; }
+
+@media (max-width: 900px) {
+  nav, .hdr-right .lang { display: none; }
+  .hero .wrap, .mvis { grid-template-columns: 1fr; }
+  .hero figure { justify-self: stretch; }
+  .stats .wrap { grid-template-columns: repeat(2, 1fr); }
+  .stat:nth-child(3) { border-left: 0; padding-left: 0; }
+  .grid4 { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .grid3 { grid-template-columns: 1fr; }
+  .sec-head { display: block; } .sec-head > p { text-align: left; margin-top: 14px; }
+  .cta .wrap { display: block; } .cta .ways { margin-top: 24px; }
+  section.block { padding: 60px 0; }
+  .spec .hide-m { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="draft">草稿预览 v3，未发布。照片取自睿点 2025 宣传册，数字和文字待睿点确认。</div>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="../src/assets/logo.png" alt="睿点视觉 标志"><b>睿点视觉</b></a>
+    <nav>
+      <a href="#about">关于我们</a><a href="#factory">生产与检测</a><a href="#products">产品</a><a href="#applications">应用领域</a><a href="#examples">标定示例</a>
+    </nav>
+    <div class="hdr-right">
+      <span class="lang">中文 / <a href="#">EN</a></span>
+      <a class="tel num" href="tel:+8618662355258">186 6235 5258</a>
+      <a class="btn" href="#contact">询价</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <p class="kicker">SUZHOU RUIDIAN VISION</p>
+      <h1>标定板、三维靶标<br>和标定间</h1>
+      <p>苏州工业园区的标定板工厂。玻璃掩膜、菲林、陶瓷、氧化铝、蜂窝铝等 11 种基材，图案和尺寸按图制作，也为产线搭建标定间。</p>
+      <div class="tags"><span>按图定制</span><span>漫反射消光</span><span>铝箱与木箱包装</span></div>
+    </div>
+    <figure>
+      <img src="../src/assets/photos/room-bay.jpg" alt="产线标定工位">
+      <figcaption>产线标定工位</figcaption>
+    </figure>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="wrap">
+    <div class="stat"><span class="num">2023</span><small>成立于<br>苏州工业园区</small></div>
+    <div class="stat"><span class="num">11</span><small>种平面<br>标定板基材</small></div>
+    <div class="stat"><span class="num">0.001</span><small>mm 标称图案精度<br>（玻璃掩膜，厂家标称）</small></div>
+    <div class="stat"><span class="num">7</span><small>类三维靶标</small></div>
+  </div>
+</div>
+
+<section class="block" id="about">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="kicker">01 / RUIDIAN</p><h2>关于睿点视觉</h2></div>
+      <p>苏州市睿点视觉科技有限公司</p>
+    </div>
+    <p class="intro">2023 年成立，设计、生产视觉标定板，也为客户搭建标定间。表面做漫反射消光处理，可以做不反光、防刮、防水、耐高温、回归反射等要求的标定板。</p>
+    <div class="grid4">
+      <figure class="card"><div class="ph"><img src="../src/assets/photos/lobby.jpg" alt=""></div><h3><span class="num n">01</span>公司</h3><p>苏州工业园区翔浦路 15 号华鼎产业园</p></figure>
+      <figure class="card"><div class="ph"><img src="../src/assets/photos/mask-glass.jpg" alt=""></div><h3><span class="num n">02</span>按图设计</h3><p>图案、尺寸、行列数按客户图纸</p></figure>
+      <figure class="card"><div class="ph"><img src="../src/assets/photos/qc-vmm.jpg" alt=""></div><h3><span class="num n">03</span>出厂检验</h3><p>二次元测量、显微镜、AOI 检测</p></figure>
+      <figure class="card"><div class="ph"><img src="../src/assets/photos/pack-crate-board.jpg" alt=""></div><h3><span class="num n">04</span>包装发货</h3><p>铝箱泡棉内衬，大板木箱托盘</p></figure>
+    </div>
+  </div>
+</section>
+
+<section class="block alt" id="factory">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="kicker">02 / RUIDIAN</p><h2>检验设备与包装</h2></div>
+      <p>每块板出厂前检验图案和外观。</p>
+    </div>
+    <div class="grid4">
+      <figure class="card"><div class="ph"><img src="../src/assets/photos/qc-vmm.jpg" alt=""></div><h3><span class="num n">01</span>二次元测量设备</h3></figure>
+      <figure class="card"><div class="ph"><img src="../src/assets/photos/qc-scope.jpg" alt=""></div><h3><span class="num n">02</span>显微镜</h3></figure>
+      <figure class="card"><div class="ph"><img src="../src/assets/photos/qc-aoi.jpg" alt=""></div><h3><span class="num n">03</span>AOI 图像缺陷检测</h3></figure>
+      <figure class="card"><div class="ph"><img src="../src/assets/photos/qc-lightbox.jpg" alt=""></div><h3><span class="num n">04</span>摄像头标定灯箱</h3></figure>
+      <figure class="card"><div class="ph"><img src="../src/assets/photos/qc-ir.jpg" alt=""></div><h3><span class="num n">05</span>红外成像检测</h3></figure>
+      <figure class="card"><div class="ph"><img src="../src/assets/photos/pack-case-yellow.jpg" alt=""></div><h3><span class="num n">06</span>棋盘格装箱</h3></figure>
+      <figure class="card"><div class="ph"><img src="../src/assets/photos/pack-cases-row.jpg" alt=""></div><h3><span class="num n">07</span>铝箱出货</h3></figure>
+      <figure class="card"><div class="ph"><img src="../src/assets/photos/pack-crate-board.jpg" alt=""></div><h3><span class="num n">08</span>大板木箱</h3></figure>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="products">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="kicker">03 / RUIDIAN</p><h2>产品</h2></div>
+      <p>平面标定板、三维靶标、标定间。</p>
+    </div>
+    <div class="grid3">
+      <div class="prod"><div class="ph"><img src="../src/assets/photos/ceramic.jpg" alt=""></div><div class="body"><h3>标定板</h3>
+        <ul><li>11 种基材</li><li>标称图案精度 0.001–0.01 mm</li><li>棋盘格、圆点、AprilGrid、ChArUco</li><li>背光、近红外、热红外</li></ul><a class="more" href="#">全部标定板</a></div></div>
+      <div class="prod"><div class="ph"><img src="../src/assets/photos/corner-chess.jpg" alt=""></div><div class="body"><h3>三维靶标</h3>
+        <ul><li>三面角、立方体与箱体</li><li>鱼眼靶标</li><li>相机-激光雷达联合标定板</li><li>编码标尺、球形靶标、DIC</li></ul><a class="more" href="#">全部三维靶标</a></div></div>
+      <div class="prod"><div class="ph"><img src="../src/assets/photos/room-walls.jpg" alt=""></div><div class="body"><h3>标定间</h3>
+        <ul><li>按传感器和视场布置靶标</li><li>整面墙码板</li><li>机器人与产线工位</li><li>生产、安装到现场</li></ul><a class="more" href="#">标定间案例</a></div></div>
+    </div>
+    <table class="spec">
+      <thead><tr><th>基材</th><th>标称精度 mm</th><th>光路</th><th class="hide-m">说明</th></tr></thead>
+      <tbody>
+        <tr><td>玻璃掩膜板</td><td class="num">0.001</td><td>透射</td><td class="hide-m"></td></tr>
+        <tr><td>高精度透射菲林</td><td class="num">0.005</td><td>透射</td><td class="hide-m">厚 0.18 mm</td></tr>
+        <tr><td>菲林贴合玻璃</td><td class="num">0.008</td><td>透射</td><td class="hide-m">漫反射款 0.01 mm</td></tr>
+        <tr><td>高精度漫反射菲林</td><td class="num">0.01</td><td>漫反射</td><td class="hide-m">厚 0.2 mm</td></tr>
+        <tr><td>陶瓷</td><td class="num">0.01</td><td>漫反射</td><td class="hide-m"></td></tr>
+        <tr><td>航空铝贴合玻璃 / 氧化铝 / 亚克力贴合氧化铝 / 蜂窝铝</td><td class="num">0.01</td><td>漫反射</td><td class="hide-m"></td></tr>
+        <tr><td>近红外 / 热红外标定板</td><td class="num">0.01</td><td>近红外 / 热红外</td><td class="hide-m"></td></tr>
+      </tbody>
+    </table>
+    <p class="spec-note">精度为厂家标称值。尺寸按图定制。</p>
+  </div>
+</section>
+
+<section class="block alt" id="applications">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="kicker">04 / RUIDIAN</p><h2>应用领域</h2></div>
+      <p>机器视觉、汽车、机器人、三维测量等场景的相机与传感器标定。</p>
+    </div>
+    <div class="grid4">
+      <figure class="card"><div class="ph"><img src="../src/assets/photos/chess-plain.jpg" alt=""></div><h3>工业相机标定</h3><p>内参、畸变与多相机系统</p></figure>
+      <figure class="card"><div class="ph"><img src="../src/assets/photos/aoi-grid.jpg" alt=""></div><h3>SMT 与 AOI 设备</h3><p>贴片机、AOI、SPI 校正</p></figure>
+      <figure class="card"><div class="ph"><img src="../src/assets/photos/room-robots.jpg" alt=""></div><h3>机器人与 AGV</h3><p>手眼标定与定位</p></figure>
+      <figure class="card"><div class="ph"><img src="../src/assets/photos/lidar-board.jpg" alt=""></div><h3>汽车 ADAS 与激光雷达</h3><p>相机-激光雷达联合标定</p></figure>
+      <figure class="card"><div class="ph"><img src="../src/assets/photos/fisheye-rig.jpg" alt=""></div><h3>鱼眼与环视相机</h3><p>大视场相机标定</p></figure>
+      <figure class="card"><div class="ph"><img src="../src/assets/photos/cross-tripod.jpg" alt=""></div><h3>三维测量</h3><p>3D 扫描、摄影测量与 DIC</p></figure>
+      <figure class="card"><div class="ph"><img src="../src/assets/photos/thermal.jpg" alt=""></div><h3>红外与热成像</h3><p>近红外、热红外相机，无人机</p></figure>
+      <figure class="card"><div class="ph"><img src="../src/assets/photos/room-walls.jpg" alt=""></div><h3>产线标定间</h3><p>多传感器设备批量标定</p></figure>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="process">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="kicker">05 / RUIDIAN</p><h2>定制流程</h2></div>
+      <p>报价请告诉我们图案、尺寸、基材和光路。</p>
+    </div>
+    <div class="grid4 steps">
+      <figure class="card step"><div class="ph"><span class="badge num">1</span><img src="../src/assets/photos/multi-panel.jpg" alt=""></div><h3>发需求或图纸</h3><p>图案、尺寸、基材、光路、数量</p></figure>
+      <figure class="card step"><div class="ph"><span class="badge num">2</span><img src="../src/assets/photos/mask-glass.jpg" alt=""></div><h3>确认图纸与报价</h3><p>我们出图，您确认</p></figure>
+      <figure class="card step"><div class="ph"><span class="badge num">3</span><img src="../src/assets/photos/qc-scope.jpg" alt=""></div><h3>生产与检验</h3><p>出厂前检验图案</p></figure>
+      <figure class="card step"><div class="ph"><span class="badge num">4</span><img src="../src/assets/photos/pack-cases-row.jpg" alt=""></div><h3>包装发货</h3><p>铝箱、木箱或托盘</p></figure>
+    </div>
+  </div>
+</section>
+
+<section class="block alt" id="examples">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="kicker">06 / OPENMVIS</p><h2>标定示例</h2></div>
+      <p>用睿点的标定板和开源工具箱 OpenMVIS 做标定。</p>
+    </div>
+    <div class="mvis">
+      <div>
+        <p class="intro" style="margin-bottom:16px">OpenMVIS 做相机和相机-IMU 标定，读棋盘格、AprilGrid、ChArUco 和 ArUco 平面板。每个示例写明用哪块板、配置怎么写、数据怎么录、结果是什么样。</p>
+        <p style="color:var(--muted);font-size:14px">示例：单相机内参（棋盘格）、相机-IMU（AprilGrid）。结果待做：用睿点板实拍的数据标完后补上。</p>
+      </div>
+      <pre><b># chessboard.yaml</b>
+board:
+  type: chessboard
+  rows: 8
+  cols: 11
+  square_size: 0.030   <b># m，按出厂图纸填写</b>
+
+<b>$</b> mvis run -c chessboard.yaml</pre>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>告诉我们您的标定需求</h2>
+      <p>何先生　juki0512@163.com　苏州工业园区翔浦路 15 号 华鼎产业园 5 幢 4 楼</p>
+    </div>
+    <div class="ways">
+      <a class="tel num" href="tel:+8618662355258">186 6235 5258</a>
+      <div><img class="qr" src="../src/assets/wechat-qr.png" alt="微信二维码"><small>微信扫码咨询</small></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 苏州市睿点视觉科技有限公司　苏ICP备 待备案</span>
+    <span><a href="#top">回到顶部</a></span>
+  </div>
+</footer>
+</body>
+</html>
