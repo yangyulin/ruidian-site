@@ -5,131 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>睿点视觉｜标定板、三维靶标、标定间（v3 预览）</title>
-<style>
-@font-face { font-family: "Archivo"; src: url(archivo-wdth.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
-:root {
-  --ink: #151310; --text: #201d19; --muted: #6b665e; --paper: #fff; --cream: #f2efe8; --line: #e2ddd3;
-  --gold: #c9a14a; --gold-dark: #8a6a1f;
-  --latin: "Archivo", system-ui, sans-serif; --cjk: "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
-  --w: 1200px;
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 72px; }
-body { margin: 0; color: var(--text); background: var(--paper); font: 400 15px/1.8 var(--latin), var(--cjk); }
-img { display: block; max-width: 100%; }
-a { color: inherit; }
-.wrap { max-width: var(--w); margin: 0 auto; padding: 0 24px; }
-.num { font-family: var(--latin); font-stretch: 70%; font-weight: 800; font-variant-numeric: tabular-nums; }
-
-/* header */
-header { position: sticky; top: 0; z-index: 10; background: var(--ink); color: #fff; }
-header .wrap { display: flex; align-items: center; gap: 32px; height: 64px; }
-.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-.brand img { width: 38px; height: 38px; }
-.brand b { font-size: 17px; letter-spacing: .04em; color: var(--gold); }
-nav { display: flex; gap: 26px; margin-left: auto; font-size: 14px; }
-nav a { text-decoration: none; color: #d8d3c8; }
-nav a:hover { color: var(--gold); }
-.hdr-right { display: flex; align-items: center; gap: 18px; font-size: 13px; color: #b5afa3; }
-.hdr-right .tel { color: #fff; font-size: 18px; text-decoration: none; }
-.btn { display: inline-block; background: var(--gold); color: var(--ink); font-weight: 700; padding: 8px 16px; text-decoration: none; font-size: 14px; }
-
-/* hero */
-.hero { background: var(--ink) radial-gradient(circle at 75% 40%, #2a2620 0, #151310 60%); color: #fff; }
-.hero .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; padding-top: 72px; padding-bottom: 72px; }
-.kicker { font: 600 12px/1 var(--latin); letter-spacing: .14em; color: var(--gold); margin: 0 0 14px; }
-.hero h1 { font-size: clamp(30px, 4vw, 48px); line-height: 1.25; margin: 0 0 18px; font-weight: 800; }
-.hero p { color: #cfc9bd; max-width: 34em; margin: 0 0 24px; }
-.tags { display: flex; flex-wrap: wrap; gap: 10px 22px; padding: 18px 0 0; border-top: 1px solid #3a352d; font-size: 14px; color: #e6e0d4; }
-.tags span::before { content: ""; display: inline-block; width: 8px; height: 8px; background: var(--gold); margin-right: 8px; transform: translateY(-1px); }
-.hero figure { margin: 0; justify-self: end; }
-.hero figure img { width: 100%; max-width: 620px; border: 1px solid #3a352d; }
-.hero figcaption { font-size: 12px; color: #8f897e; margin-top: 8px; }
-
-/* stats strip */
-.stats { background: var(--cream); }
-.stats .wrap { display: grid; grid-template-columns: repeat(4, 1fr); }
-.stat { display: flex; align-items: center; gap: 14px; padding: 22px 0 22px 24px; border-left: 1px solid var(--line); }
-.stat:first-child { border-left: 0; padding-left: 0; }
-.stat .num { font-size: 40px; line-height: 1; color: var(--ink); }
-.stat small { font-size: 13px; line-height: 1.4; color: var(--muted); }
-
-/* sections */
-section.block { padding: 88px 0; }
-section.alt { background: var(--cream); }
-.sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 36px; }
-.sec-head .kicker { color: var(--gold-dark); }
-.sec-head h2 { margin: 0; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.15; font-weight: 800; color: var(--ink); }
-.sec-head h2::after { content: ""; display: block; width: 56px; height: 6px; margin-top: 16px;
-  background: repeating-linear-gradient(-45deg, var(--ink) 0 6px, var(--gold) 6px 12px); }
-.sec-head > p { margin: 0; max-width: 26em; color: var(--muted); font-size: 14px; text-align: right; }
-.intro { max-width: 46em; font-size: 16px; margin: 0 0 36px; }
-
-.grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
-.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-.card { margin: 0; }
-.card .ph { overflow: hidden; background: #e9e5dc; aspect-ratio: 4 / 3; }
-.card .ph img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
-.card:hover .ph img { transform: scale(1.04); }
-.card h3 { margin: 12px 0 2px; font-size: 16px; color: var(--ink); }
-.card h3 .n { color: var(--gold-dark); margin-right: 8px; font-size: 15px; }
-.card p { margin: 0; font-size: 13px; line-height: 1.6; color: var(--muted); }
-
-/* products */
-.prod { background: #fff; border: 1px solid var(--line); display: flex; flex-direction: column; }
-.prod .ph { aspect-ratio: 4 / 3; overflow: hidden; }
-.prod .ph img { width: 100%; height: 100%; object-fit: cover; }
-.prod .body { padding: 20px 22px 24px; display: flex; flex-direction: column; flex: 1; }
-.prod h3 { margin: 0 0 10px; font-size: 22px; color: var(--ink); }
-.prod ul { margin: 0 0 18px; padding: 0; list-style: none; font-size: 14px; }
-.prod li { padding: 6px 0; border-bottom: 1px solid var(--line); }
-.prod li::before { content: ""; display: inline-block; width: 6px; height: 6px; background: var(--gold); margin-right: 10px; transform: translateY(-2px); }
-.prod a.more { margin-top: auto; font-weight: 700; color: var(--gold-dark); text-decoration: none; font-size: 14px; }
-
-table.spec { width: 100%; border-collapse: collapse; margin-top: 40px; font-size: 14px; background: #fff; }
-.spec th { text-align: left; background: var(--ink); color: #fff; font-weight: 600; padding: 10px 14px; }
-.spec td { padding: 9px 14px; border-bottom: 1px solid var(--line); }
-.spec td.num { font-size: 17px; font-weight: 700; }
-.spec-note { font-size: 12px; color: var(--muted); margin-top: 8px; }
-
-/* steps */
-.steps { counter-reset: s; }
-.step .ph { position: relative; }
-.step .badge { position: absolute; left: 0; top: 0; background: var(--gold); color: var(--ink); font-size: 26px; width: 48px; height: 48px; display: grid; place-items: center; }
-
-/* openmvis */
-.mvis { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
-.mvis pre { background: var(--ink); color: #e6e0d4; padding: 20px 22px; font-size: 13px; line-height: 1.7; overflow: auto; margin: 0; }
-.mvis pre b { color: var(--gold); font-weight: 400; }
-
-/* cta + footer */
-.cta { background: var(--ink); color: #fff; padding: 72px 0; }
-.cta .wrap { display: flex; justify-content: space-between; align-items: center; gap: 40px; }
-.cta h2 { font-size: clamp(28px, 3.4vw, 40px); margin: 0 0 8px; }
-.cta p { color: #cfc9bd; margin: 0; }
-.cta .ways { display: flex; gap: 28px; align-items: center; }
-.cta .tel { font-size: 30px; color: var(--gold); text-decoration: none; }
-.cta .qr { background: #fff; padding: 6px; width: 112px; }
-.cta .qr + small { display: block; font-size: 12px; color: #8f897e; margin-top: 6px; text-align: center; }
-footer { background: #0d0c0a; color: #8f897e; font-size: 13px; padding: 28px 0; }
-footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
-footer a { color: #cfc9bd; }
-.draft { background: #5a1d1d; color: #ffd9d9; text-align: center; font-size: 12px; padding: 4px; }
-
-@media (max-width: 900px) {
-  nav, .hdr-right .lang { display: none; }
-  .hero .wrap, .mvis { grid-template-columns: 1fr; }
-  .hero figure { justify-self: stretch; }
-  .stats .wrap { grid-template-columns: repeat(2, 1fr); }
-  .stat:nth-child(3) { border-left: 0; padding-left: 0; }
-  .grid4 { grid-template-columns: repeat(2, 1fr); gap: 16px; }
-  .grid3 { grid-template-columns: 1fr; }
-  .sec-head { display: block; } .sec-head > p { text-align: left; margin-top: 14px; }
-  .cta .wrap { display: block; } .cta .ways { margin-top: 24px; }
-  section.block { padding: 60px 0; }
-  .spec .hide-m { display: none; }
-}
-</style>
+<link rel="stylesheet" href="v3.css?v=7">
 </head>
 <body>
 <div class="draft">草稿预览 v3，未发布。照片取自睿点 2025 宣传册，数字和文字待睿点确认。</div>
@@ -138,7 +14,7 @@ footer a { color: #cfc9bd; }
   <div class="wrap">
     <a class="brand" href="#top"><img src="../src/assets/logo.png" alt="睿点视觉 标志"><b>睿点视觉</b></a>
     <nav>
-      <a href="#about">关于我们</a><a href="#factory">生产与检测</a><a href="#products">产品</a><a href="#applications">应用领域</a><a href="#examples">标定示例</a>
+      <a href="#about">关于我们</a><a href="#factory">生产与检测</a><a href="#products">产品</a><a href="#applications">应用领域</a><a href="v3-openmvis.html">用 OpenMVIS 标定</a>
     </nav>
     <div class="hdr-right">
       <span class="lang">中文 / <a href="#">EN</a></span>
@@ -279,17 +155,18 @@ footer a { color: #cfc9bd; }
     </div>
     <div class="mvis">
       <div>
-        <p class="intro" style="margin-bottom:16px">OpenMVIS 做相机和相机-IMU 标定，读棋盘格、AprilGrid、ChArUco 和 ArUco 平面板。每个示例写明用哪块板、配置怎么写、数据怎么录、结果是什么样。</p>
-        <p style="color:var(--muted);font-size:14px">示例：单相机内参（棋盘格）、相机-IMU（AprilGrid）。结果待做：用睿点板实拍的数据标完后补上。</p>
+        <p class="intro" style="margin-bottom:16px">OpenMVIS 是开源的标定工具箱，做单相机、多相机、鱼眼和相机-IMU 标定，读棋盘格、AprilGrid、ChArUco 和 ArUco 平面板。</p>
+        <p style="color:var(--muted);font-size:14px">视频是 RealSense D455 的标定：一块棋盘格，3 台相机加 IMU 一次解出。教程页写明每种板怎么配、数据怎么录。</p>
+        <div class="btns">
+          <a class="btn" href="v3-openmvis.html">查看标定教程</a>
+          <a class="btn ghost" style="color:var(--ink);border-color:var(--line)" href="https://openmvis.com" target="_blank" rel="noopener">openmvis.com</a>
+          <a class="btn ghost" style="color:var(--ink);border-color:var(--line)" href="https://github.com/openmvis/openmvis" target="_blank" rel="noopener">GitHub</a>
+        </div>
       </div>
-      <pre><b># chessboard.yaml</b>
-board:
-  type: chessboard
-  rows: 8
-  cols: 11
-  square_size: 0.030   <b># m，按出厂图纸填写</b>
-
-<b>$</b> mvis run -c chessboard.yaml</pre>
+      <figure style="margin:0">
+        <video src="media/d455.mp4" poster="media/d455.jpg" autoplay muted loop playsinline preload="metadata" style="display:block;width:100%;background:#05070a"></video>
+        <figcaption style="font-size:12px;color:var(--muted);margin-top:6px">OpenMVIS 解出的三维场景和 RGB 相机画面。棋盘格显示在屏幕上，非睿点板。视频：OpenMVIS，CC BY 4.0</figcaption>
+      </figure>
     </div>
   </div>
 </section>

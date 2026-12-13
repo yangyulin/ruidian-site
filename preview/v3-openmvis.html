@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>用 OpenMVIS 标定｜睿点视觉（v3 预览）</title>
+<link rel="stylesheet" href="v3.css?v=7">
+</head>
+<body>
+<div class="draft">草稿预览 v3，未发布。视频是 OpenMVIS 的公开数据（CC BY 4.0），用的不是睿点的板；睿点板实拍的视频和结果做好后替换。</div>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="v3-home.html"><img src="../src/assets/logo.png" alt="睿点视觉 标志"><b>睿点视觉</b></a>
+    <nav>
+      <a href="v3-home.html#about">关于我们</a><a href="v3-home.html#products">产品</a><a href="v3-home.html#applications">应用领域</a><a href="#top" style="color:var(--gold)">用 OpenMVIS 标定</a>
+    </nav>
+    <div class="hdr-right">
+      <span class="lang">中文 / <a href="#">EN</a></span>
+      <a class="tel num" href="tel:+8618662355258">186 6235 5258</a>
+      <a class="btn" href="#contact">询价</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <p class="kicker">CALIBRATE WITH OPENMVIS</p>
+      <h1>用睿点标定板和开源工具箱 OpenMVIS 标定相机与 IMU</h1>
+      <p>OpenMVIS 是开源的标定工具箱：单相机、多相机、鱼眼和相机-IMU 标定，读棋盘格、AprilGrid、ChArUco 和 ArUco 平面板。板子选好，录一段数据，一条命令出标定结果和报告。</p>
+      <div class="btns">
+        <a class="btn" href="https://openmvis.com" target="_blank" rel="noopener">openmvis.com（英文）</a>
+        <a class="btn ghost" href="https://github.com/openmvis/openmvis" target="_blank" rel="noopener">GitHub 源码</a>
+      </div>
+      <p style="margin:18px 0 0"><span class="pip"><span id="pipcmd">pip install pymvis</span><button type="button" data-copy="pipcmd">复制</button></span></p>
+    </div>
+    <figure>
+      <video src="media/virig.mp4" poster="media/virig.jpg" autoplay muted loop playsinline preload="metadata"></video>
+      <figcaption>VI-Rig（3 台相机 + 4 个 IMU）：OpenMVIS 从一段录像解出的三维场景。AprilGrid 6×6，<span class="not-ours">非睿点板</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="wrap">
+    <div class="stat"><span class="num">4</span><small>种平面板<br>棋盘格 · AprilGrid · ChArUco · ArUco</small></div>
+    <div class="stat"><span class="num">8</span><small>种畸变模型<br>含鱼眼 kb4、双球模型</small></div>
+    <div class="stat"><span class="num">GPL-3.0</span><small>开源许可<br>Zenodo DOI 可引用</small></div>
+    <div class="stat"><span class="num">1</span><small>条命令<br>mvis run -c 配置.yaml</small></div>
+  </div>
+</div>
+
+<section class="block" id="what">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="kicker">01 / OPENMVIS</p><h2>OpenMVIS 是什么</h2></div>
+      <p>OpenMVIS 是标定工具箱，纯 Python 安装，不用编译 C++，也不用装 ROS。</p>
+    </div>
+    <div class="grid4">
+      <div class="prod"><div class="body"><h3>开源</h3><ul><li>GPL-3.0 许可</li><li>源码在 GitHub</li><li>pip 安装：pymvis</li><li>Zenodo DOI，论文可引用</li></ul></div></div>
+      <div class="prod"><div class="body"><h3>标什么</h3><ul><li>单相机内参与畸变</li><li>双目与多相机外参</li><li>相机-IMU 外参与时间偏移</li><li>卷帘快门读出时间</li></ul></div></div>
+      <div class="prod"><div class="body"><h3>读哪些板</h3><ul><li>棋盘格</li><li>AprilGrid</li><li>ChArUco</li><li>ArUco</li></ul></div></div>
+      <div class="prod"><div class="body"><h3>输出</h3><ul><li>标定结果 YAML</li><li>结果数据 JSON</li><li>单文件 HTML 报告</li><li>Linux、macOS；Python 3.11–3.12</li></ul></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="block alt" id="boards">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="kicker">02 / BOARDS × TASKS</p><h2>板子与任务对照</h2></div>
+      <p>OpenMVIS 能读哪种睿点板，适合做哪种标定。</p>
+    </div>
+    <div class="matrix-wrap">
+    <table class="matrix">
+      <thead><tr><th>睿点板型</th><th>单相机内参</th><th>鱼眼</th><th>双目 / 多相机</th><th>相机-IMU</th><th>示例视频</th></tr></thead>
+      <tbody>
+        <tr><td class="board"><img src="../src/assets/photos/chess-plain.jpg" alt="棋盘格标定板"><span><b>棋盘格</b><small>整块板要在画面里才能识别</small></span></td>
+          <td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td><a class="clip" href="#d455">D455 视频 ↓</a></td></tr>
+        <tr><td class="board"><img src="../src/assets/photos/multi-panel.jpg" alt="AprilGrid 标定板"><span><b>AprilGrid</b><small>每个码有编号，露出一部分也能识别</small></span></td>
+          <td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td><a class="clip" href="#gallery">3 段视频 ↓</a></td></tr>
+        <tr><td class="board"><img src="../src/assets/photos/tag-strip.jpg" alt="ChArUco 标定板"><span><b>ChArUco</b><small>棋盘格的精度，加上码的编号</small></span></td>
+          <td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td><span class="n">视频待补</span></td></tr>
+        <tr><td class="board"><img src="../src/assets/photos/coded-blocks.jpg" alt="ArUco 码"><span><b>ArUco</b><small>单码或码阵</small></span></td>
+          <td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td><span class="n">—</span></td></tr>
+        <tr class="off"><td class="board"><img src="../src/assets/photos/dots-large.jpg" alt="圆点标定板"><span><b>圆点板、三维靶标</b><small>OpenMVIS 暂不支持</small></span></td>
+          <td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="credit">左列照片是睿点的同类产品，只作板型示意。</p>
+
+    <div class="feature" id="d455">
+      <figure style="margin:0">
+        <video src="media/d455.mp4" poster="media/d455.jpg" muted loop playsinline preload="none" data-autoplay controls></video>
+        <figcaption>左：OpenMVIS 解出的三维场景，板子按解出的位置画出。右下：RGB 相机画面，蓝点是检测到的角点。</figcaption>
+      </figure>
+      <div>
+        <p class="kicker" style="color:var(--gold-dark)">棋盘格 · 相机-IMU</p>
+        <h3>RealSense D455：3 台相机 + IMU，一块棋盘格</h3>
+        <p>手持深度相机在棋盘格前移动，录一段数据。OpenMVIS 一次解出红外双目、RGB 相机和 IMU 的内参、外参和时间偏移。</p>
+        <p class="res">重投影误差中位数 <span class="num" style="font-size:28px;color:var(--ink)">0.07</span> 像素</p>
+        <p>棋盘格 10×7 格（9×6 内角点），方格 75 mm，显示在屏幕上，<span class="not-ours">非睿点板</span></p>
+        <p><a class="clip" style="font-weight:700;color:var(--gold-dark);text-decoration:none" href="https://openmvis.com/devices/realsense-d455/" target="_blank" rel="noopener">D455 设备页（英文）→</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="gallery">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="kicker">03 / VIDEOS</p><h2>实拍标定视频</h2></div>
+      <p>每段视频都是 OpenMVIS 从真实录像解出的三维场景：相机、IMU 轨迹和标定板。</p>
+    </div>
+    <div class="grid3">
+      <figure class="vid">
+        <video src="media/virig.mp4" poster="media/virig.jpg" muted loop playsinline preload="none" data-autoplay></video>
+        <div class="meta">
+          <h3>VI-Rig</h3>
+          <dl><dt>传感器</dt><dd>3 台全局快门相机 + 4 个 IMU</dd><dt>标定</dt><dd>多相机 + 多 IMU，一次解出</dd><dt>板子</dt><dd>AprilGrid 6×6，码 88 mm <span class="not-ours">非睿点板</span></dd></dl>
+          <p class="res">重投影误差中位数 <span class="num">0.25</span> 像素</p>
+          <a class="more" href="https://openmvis.com/benchmark/examples/virig-4imus-3cams/" target="_blank" rel="noopener">示例页（英文）→</a>
+        </div>
+      </figure>
+      <figure class="vid">
+        <video src="media/x6.mp4" poster="media/x6.jpg" muted loop playsinline preload="none" data-autoplay></video>
+        <div class="meta">
+          <h3>Insta360 X6</h3>
+          <dl><dt>传感器</dt><dd>2 个背对背鱼眼（卷帘快门）+ IMU</dd><dt>标定</dt><dd>鱼眼 kb4 + 相机-IMU</dd><dt>板子</dt><dd>AprilGrid，显示在屏幕上 <span class="not-ours">非睿点板</span></dd></dl>
+          <p class="res">重投影误差中位数 <span class="num">0.27</span> 像素</p>
+          <a class="more" href="https://openmvis.com/devices/insta360-x6/" target="_blank" rel="noopener">设备页（英文）→</a>
+        </div>
+      </figure>
+      <figure class="vid">
+        <video src="media/l2pro.mp4" poster="media/l2pro.jpg" muted loop playsinline preload="none" data-autoplay></video>
+        <div class="meta">
+          <h3>XGRIDS Lixel L2 Pro</h3>
+          <dl><dt>传感器</dt><dd>手持激光扫描仪：2 个约 190° 鱼眼 + 200 Hz IMU</dd><dt>标定</dt><dd>鱼眼 kb4 + 相机-IMU</dd><dt>板子</dt><dd>AprilGrid，显示在电视上 <span class="not-ours">非睿点板</span></dd></dl>
+          <p class="res">重投影误差中位数 <span class="num">0.37</span> 像素</p>
+          <a class="more" href="https://openmvis.com/devices/xgrids-lixel-l2-pro/" target="_blank" rel="noopener">设备页（英文）→</a>
+        </div>
+      </figure>
+    </div>
+    <p class="credit">视频与数据：OpenMVIS，CC BY 4.0。误差为各设备页所列的一次标定结果（X6 为前镜头录像，L2 Pro 为第 2 段录像）。</p>
+  </div>
+</section>
+
+<section class="block alt" id="steps">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="kicker">04 / HOW-TO</p><h2>分步示例</h2></div>
+      <p>板子参数按睿点出厂图纸填写。下面的数值只是示例。</p>
+    </div>
+    <div class="tabs">
+      <input type="radio" name="t" id="t1" checked><label for="t1">① 棋盘格 · 单相机内参</label>
+      <input type="radio" name="t" id="t2"><label for="t2">② 鱼眼 · kb4</label>
+      <input type="radio" name="t" id="t3"><label for="t3">③ AprilGrid · 相机-IMU</label>
+      <input type="radio" name="t" id="t4"><label for="t4">④ ChArUco · 多相机</label>
+
+      <div class="panel p1">
+        <div>
+          <h3>单相机内参：棋盘格</h3>
+          <p style="color:var(--muted);font-size:14px;margin:0">最常见的情况：一块棋盘格，标出相机的焦距、主点和畸变。</p>
+          <ol>
+            <li>安装：<code>pip install pymvis</code></li>
+            <li>按板子图纸填好配置里的 board 部分（内角点数，不是方格数）</li>
+            <li>拿着板在相机前移动，板子要走到画面四角和边缘；整块板保持在画面内</li>
+            <li>运行 <code>mvis run -c chessboard.yaml</code>，得到内参和 HTML 报告</li>
+          </ol>
+          <p class="pending">结果：待用睿点板实拍。</p>
+        </div>
+        <pre><b># chessboard.yaml</b>
+mode: cam
+board:
+  board_type: chessboard
+  rows: 6              <b># 内角点</b>
+  cols: 9              <b># 内角点</b>
+  square_size: 0.030   <b># m，按出厂图纸</b>
+input:
+  cameras:
+  - camera_id: 0
+    name: cam0
+    source_type: rosbag_topic
+    source_path: data/cam0.bag
+    topic: /cam0/image_raw
+    distortion_model: radtan
+
+<b>$</b> mvis run -c chessboard.yaml</pre>
+      </div>
+
+      <div class="panel p2">
+        <div>
+          <h3>鱼眼：kb4 模型</h3>
+          <p style="color:var(--muted);font-size:14px;margin:0">大视场和鱼眼镜头用 Kannala-Brandt（kb4）模型，超过 90° 也成立。</p>
+          <ol>
+            <li>板子用 AprilGrid 或 ChArUco：鱼眼边缘只能看到板的一部分，带编号的码仍能识别</li>
+            <li>配置里把 <code>distortion_model</code> 设为 <code>kb4</code></li>
+            <li>录像时把板子带到画面最边缘；只在画面中心录，镜头位置会偏几毫米</li>
+            <li>运行 <code>mvis run -c fisheye.yaml</code></li>
+          </ol>
+          <p class="pending">结果：待用睿点板实拍。实例见上方 Insta360 X6 和 L2 Pro 视频。</p>
+        </div>
+        <pre><b># fisheye.yaml</b>
+mode: cam
+board:
+  board_type: apriltag
+  rows: 6
+  cols: 6
+  tag_size: 0.088      <b># m，按出厂图纸</b>
+  tag_spacing: 0.3
+  tag_family: t36h11
+input:
+  cameras:
+  - camera_id: 0
+    name: cam0
+    source_type: rosbag_topic
+    source_path: data/fisheye.bag
+    topic: /cam0/image_raw
+    distortion_model: kb4
+
+<b>$</b> mvis run -c fisheye.yaml</pre>
+      </div>
+
+      <div class="panel p3">
+        <div>
+          <h3>相机-IMU：AprilGrid</h3>
+          <p style="color:var(--muted);font-size:14px;margin:0">AprilGrid 每个码都有编号，设备快速晃动、板子只露出一部分时也能识别。</p>
+          <ol>
+            <li>安装：<code>pip install "pymvis[apriltag]"</code></li>
+            <li>按图纸填 board 部分，再加相机和 IMU 的话题</li>
+            <li>板子固定不动，拿着设备在板前绕三个轴转动、沿三个方向平移，录一段数据包</li>
+            <li>运行 <code>mvis run -c aprilgrid_imu.yaml</code>，得到相机内参、相机到 IMU 的外参和时间偏移</li>
+          </ol>
+          <p class="pending">结果：待用睿点板实拍。实例见上方 VI-Rig 视频。</p>
+        </div>
+        <pre><b># aprilgrid_imu.yaml（board 部分）</b>
+board:
+  board_type: apriltag
+  rows: 6
+  cols: 6
+  tag_size: 0.088      <b># m，按出厂图纸</b>
+  tag_spacing: 0.3     <b># 码间距 / 码边长</b>
+  tag_family: t36h11
+
+<b>$</b> mvis run -c aprilgrid_imu.yaml</pre>
+      </div>
+
+      <div class="panel p4">
+        <div>
+          <h3>多相机：ChArUco</h3>
+          <p style="color:var(--muted);font-size:14px;margin:0">ChArUco 在棋盘格的白格里放 ArUco 码：角点精度同棋盘格，几台相机各看到一部分板也能对上编号。</p>
+          <ol>
+            <li>按图纸填 board 部分：这里的 rows / cols 是<b>方格数</b>，不是内角点数</li>
+            <li><code>aruco_dict</code> 必须和板上印的码字典一致</li>
+            <li>让每台相机都看到板子，相邻相机同时看到板子的时刻越多越好</li>
+            <li>运行 <code>mvis run -c charuco.yaml</code>，得到每台相机的内参和相机之间的外参</li>
+          </ol>
+          <p class="pending">结果：待用睿点板实拍。</p>
+        </div>
+        <pre><b># charuco.yaml（board 部分）</b>
+board:
+  board_type: charuco
+  rows: 9              <b># 方格数</b>
+  cols: 14             <b># 方格数</b>
+  square_size: 0.04    <b># m</b>
+  marker_size: 0.03    <b># m</b>
+  aruco_dict: DICT_5X5_250
+
+<b>$</b> mvis run -c charuco.yaml</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="choose">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="kicker">05 / CHOOSING</p><h2>怎么选板</h2></div>
+      <p>不确定的话，告诉我们相机型号和工作距离。</p>
+    </div>
+    <table class="spec choose">
+      <thead><tr><th>考虑</th><th>建议</th></tr></thead>
+      <tbody>
+        <tr><td>板型</td><td>单相机内参用棋盘格；鱼眼、相机-IMU 和多相机用 AprilGrid 或 ChArUco，露出一部分也能识别。</td></tr>
+        <tr><td>尺寸</td><td>板子在画面里占到大约一半宽度，工作距离越远，板子越大。</td></tr>
+        <tr><td>基材</td><td>强光或反光环境选漫反射消光基材；高精度显微和背光用玻璃掩膜或菲林透射板。</td></tr>
+        <tr><td>波段</td><td>近红外和热红外相机用近红外、热红外标定板。这两类 OpenMVIS 只要图像能检测到角点即可，尚未用睿点板实测。</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:20px"><a class="btn" href="v3-home.html#products">查看睿点标定板</a></p>
+  </div>
+</section>
+
+<section class="block alt" id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="kicker">06 / FAQ</p><h2>常见问题</h2></div>
+    </div>
+    <details class="faq" open><summary>OpenMVIS 收费吗？</summary><p>不收费。OpenMVIS 是开源软件，GPL-3.0 许可，源码在 GitHub。</p></details>
+    <details class="faq"><summary>支持哪些系统？</summary><p>Linux 和 macOS，Python 3.11–3.12。Windows 可以运行，但安装步骤还没写好。</p></details>
+    <details class="faq"><summary>遇到问题去哪里问？</summary><p>在 GitHub 上提 issue。标定板的选型、尺寸和报价请直接联系睿点。</p></details>
+    <details class="faq"><summary>睿点的板是 OpenMVIS 认证的吗？</summary><p>不是认证。我们写的是“用 OpenMVIS 标定”：板型 OpenMVIS 能读，示例会用睿点板实拍。</p></details>
+    <details class="faq"><summary>视频里用的是睿点的板吗？</summary><p>现在还不是。这些视频来自 OpenMVIS 公开的数据，用的是别的板；用睿点板实拍的视频做好后会替换。</p></details>
+  </div>
+</section>
+
+<section class="cta two" id="contact">
+  <div class="wrap">
+    <div class="col">
+      <h2>买标定板：找睿点</h2>
+      <p>何先生　juki0512@163.com</p>
+      <div class="ways" style="margin-top:18px">
+        <a class="tel num" href="tel:+8618662355258">186 6235 5258</a>
+        <div><img class="qr" src="../src/assets/wechat-qr.png" alt="微信二维码"><small>微信扫码咨询</small></div>
+      </div>
+    </div>
+    <div class="col">
+      <h2>用 OpenMVIS 标定</h2>
+      <p>开源工具箱，文档、示例和数据都在网上。</p>
+      <div class="btns" style="margin-top:18px">
+        <a class="btn" href="https://github.com/openmvis/openmvis" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn ghost" href="https://openmvis.com" target="_blank" rel="noopener">openmvis.com（英文）</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 苏州市睿点视觉科技有限公司　苏ICP备 待备案</span>
+    <span>视频：OpenMVIS，CC BY 4.0　<a href="#top">回到顶部</a></span>
+  </div>
+</footer>
+
+<script>
+// play gallery clips only while on screen; copy button for the pip command
+const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause()), { threshold: 0.3 });
+document.querySelectorAll('video[data-autoplay]').forEach(v => io.observe(v));
+document.querySelectorAll('button[data-copy]').forEach(b => b.addEventListener('click', () => {
+  navigator.clipboard?.writeText(document.getElementById(b.dataset.copy).textContent).then(() => { b.textContent = '已复制'; setTimeout(() => b.textContent = '复制', 1500); });
+}));
+</script>
+</body>
+</html>
