@@ -1,4 +1,5 @@
 ---
+import { u } from "../lib/url";
 import '@fontsource-variable/archivo/wdth.css';
 import '../styles/site.css';
 import { Image } from 'astro:assets';
@@ -19,25 +20,25 @@ const pageTitle = title ? `${title}${lang === 'zh' ? '｜' : ' | '}${company.nam
   <meta name="robots" content="noindex" />
   <title>{pageTitle}</title>
   <meta name="description" content={t.desc[lang]} />
-  <link rel="alternate" hreflang="zh-CN" href={`/zh/${path}`} />
-  <link rel="alternate" hreflang="en" href={`/en/${path}`} />
-  <link rel="icon" href="/favicon.png" />
+  <link rel="alternate" hreflang="zh-CN" href={u(`/zh/${path}`)} />
+  <link rel="alternate" hreflang="en" href={u(`/en/${path}`)} />
+  <link rel="icon" href={u("/favicon.png")} />
 </head>
 <body>
   <header class="top">
     <div class="top-row wrap">
-      <a class="brand" href={`/${lang}/`}>
+      <a class="brand" href={u(`/${lang}/`)}>
         <Image src={logo} alt="" width={76} class="logo" loading="eager" />
         <b>{company.name[lang]}</b>
       </a>
       <nav aria-label="Main">
-        <a href={`/${lang}/`} aria-current={path === '' ? 'page' : undefined}>{lang === 'zh' ? '首页' : 'Home'}</a>
-        {nav.map((n) => <a href={`/${lang}/${n.path}`} aria-current={path === n.path ? 'page' : undefined}>{n.label[lang]}</a>)}
+        <a href={u(`/${lang}/`)} aria-current={path === '' ? 'page' : undefined}>{lang === 'zh' ? '首页' : 'Home'}</a>
+        {nav.map((n) => <a href={u(`/${lang}/${n.path}`)} aria-current={path === n.path ? 'page' : undefined}>{n.label[lang]}</a>)}
       </nav>
       <div class="top-right">
-        <a class="lang" href={`/${other}/${path}`} lang={other === 'zh' ? 'zh-CN' : 'en'}>{t.other[lang]}</a>
+        <a class="lang" href={u(`/${other}/${path}`)} lang={other === 'zh' ? 'zh-CN' : 'en'}>{t.other[lang]}</a>
         <a class="tel" href={tel} title={t.hotline[lang]}>{company.phone}</a>
-        <a class="btn" href={`/${lang}/contact/`}>{home.quoteBtn[lang]}</a>
+        <a class="btn" href={u(`/${lang}/contact/`)}>{home.quoteBtn[lang]}</a>
       </div>
     </div>
   </header>

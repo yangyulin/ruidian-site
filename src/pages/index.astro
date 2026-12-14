@@ -1,5 +1,6 @@
 ---
+import { u } from "../lib/url";
 // Root sends visitors to the Chinese site; the English site is one click away.
 ---
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8" /><meta http-equiv="refresh" content="0; url=/zh/" /><link rel="canonical" href="/zh/" /><title>睿点视觉 Ruidian Vision</title></head>
-<body><p><a href="/zh/">中文</a> / <a href="/en/">English</a></p></body></html>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8" /><meta name="robots" content="noindex" /><meta http-equiv="refresh" content={`0; url=${u("/zh/")}`} /><link rel="canonical" href={u("/zh/")} /><title>睿点视觉 Ruidian Vision</title></head>
+<body><p><a href={u("/zh/")}>中文</a> / <a href={u("/en/")}>English</a></p></body></html>

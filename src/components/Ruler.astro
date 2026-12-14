@@ -1,4 +1,5 @@
 ---
+import { u } from "../lib/url";
 import { families, t } from '../data/site';
 const { lang } = Astro.props;
 const stops = [0.001, 0.005, 0.008, 0.01].map((v) => ({
@@ -13,7 +14,7 @@ const stops = [0.001, 0.005, 0.008, 0.01].map((v) => ({
       <div class={`stop stop-${k}`} style={`--pos:${s.pos}%`}>
         <span class="tick"></span>
         <strong>{s.v}</strong>
-        <ul>{s.items.map((f) => <li><a href={`/${lang}/boards/#${f.id}`}>{f.name[lang]}</a></li>)}</ul>
+        <ul>{s.items.map((f) => <li><a href={u(`/${lang}/boards/#${f.id}`)}>{f.name[lang]}</a></li>)}</ul>
       </div>
     ))}
   </div>

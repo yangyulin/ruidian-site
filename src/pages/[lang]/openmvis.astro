@@ -1,4 +1,5 @@
 ---
+import { u } from "../../lib/url";
 import Base from "../../layouts/Base.astro";
 import Photo from "../../components/Photo.astro";
 import { Image } from 'astro:assets';
@@ -29,7 +30,7 @@ const code = om.tabs.map((tb) => ({ head: `# ${tb.file}${tb.part?.[lang] ?? ''}`
         <p style="margin:18px 0 0"><span class="pip"><span id="pipcmd">pip install pymvis</span><button type="button" data-copy="pipcmd" data-done={om.copied[lang]}>{om.copy[lang]}</button></span></p>
       </div>
       <figure>
-        <video src="/media/virig.mp4" poster="/media/virig.jpg" autoplay muted loop playsinline preload="metadata"></video>
+        <video src={u("/media/virig.mp4")} poster={u("/media/virig.jpg")} autoplay muted loop playsinline preload="metadata"></video>
         <figcaption>{om.heroCap[lang]}, <span class="not-ours">{notOurs}</span></figcaption>
       </figure>
     </div>
@@ -78,7 +79,7 @@ const code = om.tabs.map((tb) => ({ head: `# ${tb.file}${tb.part?.[lang] ?? ''}`
       {(['d455', 'alg'] as const).map((key) => { const f = om[key]; return (
         <div class="feature" id={key}>
           <figure>
-            <video src={`/media/${key}.mp4`} poster={`/media/${key}.jpg`} muted loop playsinline preload="none" controls data-autoplay></video>
+            <video src={u(`/media/${key}.mp4`)} poster={u(`/media/${key}.jpg`)} muted loop playsinline preload="none" controls data-autoplay></video>
             <figcaption>{f.cap[lang]}</figcaption>
           </figure>
           <div>
@@ -103,7 +104,7 @@ const code = om.tabs.map((tb) => ({ head: `# ${tb.file}${tb.part?.[lang] ?? ''}`
       <div class="grid3">
         {om.videos.map((v) => (
           <figure class="vid">
-            <video src={`/media/${v.key}.mp4`} poster={`/media/${v.key}.jpg`} muted loop playsinline preload="none" data-autoplay></video>
+            <video src={u(`/media/${v.key}.mp4`)} poster={u(`/media/${v.key}.jpg`)} muted loop playsinline preload="none" data-autoplay></video>
             <div class="meta">
               <h3>{v.name}</h3>
               <dl>
@@ -157,7 +158,7 @@ const code = om.tabs.map((tb) => ({ head: `# ${tb.file}${tb.part?.[lang] ?? ''}`
         <thead><tr><th>{om.chooseHead[0][lang]}</th><th>{om.chooseHead[1][lang]}</th></tr></thead>
         <tbody>{om.choose.map(([k, v]) => <tr><td>{k[lang]}</td><td>{v[lang]}</td></tr>)}</tbody>
       </table>
-      <p style="margin-top:20px"><a class="btn" href={`/${lang}/boards/`}>{om.chooseBtn[lang]}</a></p>
+      <p style="margin-top:20px"><a class="btn" href={u(`/${lang}/boards/`)}>{om.chooseBtn[lang]}</a></p>
     </div>
   </section>
 

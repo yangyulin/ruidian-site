@@ -1,4 +1,5 @@
 ---
+import { u } from "../../lib/url";
 // v3 home: one long page in numbered sections (plan: mira docs/plans/ruidian-collab/website/README.md, v3).
 import Base from "../../layouts/Base.astro";
 import Photo from "../../components/Photo.astro";
@@ -64,7 +65,7 @@ const finest = Math.min(...families.map((f) => f.acc));
           <figure class="tile"><div class="ph"><Photo name={c.img} alt="" width={480} /></div><h3><span class="num n">{pad(k)}</span>{c.name[lang]}</h3></figure>
         ))}
       </div>
-      <p style="margin-top:24px"><a href={`/${lang}/about/`}>{home.factoryMore[lang]}</a></p>
+      <p style="margin-top:24px"><a href={u(`/${lang}/about/`)}>{home.factoryMore[lang]}</a></p>
     </div>
   </section>
 
@@ -78,7 +79,7 @@ const finest = Math.min(...families.map((f) => f.acc));
         {home.products.map((p) => (
           <div class="prod">
             <div class="ph"><Photo name={p.img} alt="" width={640} /></div>
-            <div class="body"><h3>{p.h[lang]}</h3><ul>{p.li.map((x) => <li>{x[lang]}</li>)}</ul><a class="more" href={`/${lang}/${p.href}`}>{p.more[lang]}</a></div>
+            <div class="body"><h3>{p.h[lang]}</h3><ul>{p.li.map((x) => <li>{x[lang]}</li>)}</ul><a class="more" href={u(`/${lang}/${p.href}`)}>{p.more[lang]}</a></div>
           </div>
         ))}
       </div>
@@ -86,7 +87,7 @@ const finest = Math.min(...families.map((f) => f.acc));
         <thead><tr><th>{t.colMaterial[lang]}</th><th>{t.colAcc[lang]}</th><th>{t.colLight[lang]}</th><th class="hide-m">{t.colNote[lang]}</th></tr></thead>
         <tbody>
           {families.map((f) => (
-            <tr><td><a href={`/${lang}/boards/#${f.id}`}>{f.name[lang]}</a></td><td class="num">{f.acc} mm</td><td>{f.light[lang]}</td><td class="hide-m">{f.note?.[lang] ?? ''}</td></tr>
+            <tr><td><a href={u(`/${lang}/boards/#${f.id}`)}>{f.name[lang]}</a></td><td class="num">{f.acc} mm</td><td>{f.light[lang]}</td><td class="hide-m">{f.note?.[lang] ?? ''}</td></tr>
           ))}
         </tbody>
       </table>
@@ -131,21 +132,21 @@ const finest = Math.min(...families.map((f) => f.acc));
         <div>
           <p>{om.teaserP[lang]}</p>
           <div class="btns">
-            <a class="btn" href={`/${lang}/openmvis/`}>{om.teaserBtn[lang]}</a>
+            <a class="btn" href={u(`/${lang}/openmvis/`)}>{om.teaserBtn[lang]}</a>
             <a class="btn ghost light" href={links.site} rel="noopener">openmvis.com</a>
             <a class="btn ghost light" href={links.github} rel="noopener">GitHub</a>
           </div>
         </div>
         <figure>
-          <video src="/media/d455.mp4" poster="/media/d455.jpg" autoplay muted loop playsinline preload="metadata"></video>
+          <video src={u("/media/d455.mp4")} poster={u("/media/d455.jpg")} autoplay muted loop playsinline preload="metadata"></video>
           <figcaption>{om.teaserCap[lang]}</figcaption>
         </figure>
       </div>
       <h3 class="previews-h">{om.previewsH[lang]}</h3>
       <div class="grid4 previews">
         {om.previews.map((v) => (
-          <a class="tile" href={`/${lang}/openmvis/${v.href}`}>
-            <div class="ph"><video src={`/media/${v.key}.mp4`} poster={`/media/${v.key}.jpg`} muted loop playsinline preload="none" data-autoplay></video></div>
+          <a class="tile" href={u(`/${lang}/openmvis/${v.href}`)}>
+            <div class="ph"><video src={u(`/media/${v.key}.mp4`)} poster={u(`/media/${v.key}.jpg`)} muted loop playsinline preload="none" data-autoplay></video></div>
             <h3>{v.board[lang]}</h3><p>{v.dev}</p>
           </a>
         ))}
